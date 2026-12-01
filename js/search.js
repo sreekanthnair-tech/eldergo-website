@@ -17,7 +17,7 @@
         { title: 'Vietnam',                      url: '/international-tours.html',           subtitle: 'International Tour', keywords: 'asia, bay, old town, nature, culture' },
         { title: 'Bhutan',                       url: '/international-tours.html',           subtitle: 'International Tour', keywords: 'asia, himalaya, monasteries, mountains, paro, thimphu, punakha' },
         { title: 'China',                        url: '/international-tours.html',           subtitle: 'International Tour', keywords: 'asia, great wall, beijing, shanghai, culture' },
-        { title: 'Meghalaya',                    url: '/domestic-tours.html',               subtitle: 'Domestic Tour',     keywords: 'india, hills, waterfalls, nature, northeast', trending: true },
+        { title: 'Meghalaya',                    url: '/domestic-tours/meghalaya',          subtitle: 'Domestic Tour',     keywords: 'india, hills, waterfalls, nature, northeast, shillong, sohra, cherrapunji, nohkalikai, living root bridge, mawlynnong, dawki, umngot, guwahati, brahmaputra', trending: true },
         { title: 'Rajasthan',                    url: '/domestic-tours/rajasthan.html',     subtitle: 'Domestic Tour',     keywords: 'india, desert, forts, palaces, heritage, udaipur, jodhpur, jaisalmer, sam dunes, camel, bikaner, mandawa, jaipur, amber fort, hawa mahal', trending: true },
         { title: 'Coorg',                        url: '/weekend-getaways.html',             subtitle: 'Weekend Getaway',   keywords: 'india, coffee, hills, nature, karnataka' },
         { title: 'Hampi',                        url: '/weekend-getaways.html',             subtitle: 'Weekend Getaway',   keywords: 'india, heritage, ruins, history, karnataka' },

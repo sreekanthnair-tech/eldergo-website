@@ -78,6 +78,12 @@
     <priority>0.7</priority>
   </url>
 
+  <url>
+    <loc>https://www.eldergo.in/domestic-tours/meghalaya.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
   <!-- Individual Blog Pages -->
   <url>
     <loc>https://www.eldergo.in/blogs/best-senior-citizen-tours-in-india-for-a-comfortable-vacation.html</loc>
