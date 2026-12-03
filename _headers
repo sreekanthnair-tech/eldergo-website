@@ -1,0 +1,18 @@
+# Cloudflare Pages response headers (URGENT-LIVE-FIX speed, Q714).
+# Files here are overwritten in place (same name), so nothing is marked immutable.
+# HTML pages keep the default (revalidate every visit).
+
+/*
+  Strict-Transport-Security: max-age=31536000
+
+/assets/*
+  Cache-Control: public, max-age=2592000
+
+/blogs/assets/*
+  Cache-Control: public, max-age=2592000
+
+/css/*
+  Cache-Control: public, max-age=604800
+
+/js/*
+  Cache-Control: public, max-age=604800
