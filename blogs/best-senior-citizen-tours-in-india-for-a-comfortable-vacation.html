@@ -255,6 +255,58 @@
       }]
     }
     </script>
+<style id="eg-mobile-look">
+/* CONTENT-JOB Q1993/Q1994 (4 Dec 2026): phone look fixes - one bottom bar, bigger price notes, header Enquire on phones */
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom));}
+.float-btn,.whatsapp-float,.call-float,.phone-float{display:none !important;}
+#sticky-bar{transform:none !important;height:auto !important;}
+#sticky-bar > div{height:auto !important;min-height:70px;padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom));}
+body:has(#sticky-bar){padding-bottom:calc(100px + env(safe-area-inset-bottom));}
+.egm-bar{position:fixed;left:0;right:0;bottom:0;z-index:90;background:#fff;border-top:1px solid #e5e7eb;box-shadow:0 -4px 15px rgba(0,0,0,.06);padding:0 16px env(safe-area-inset-bottom);font-family:'Plus Jakarta Sans',system-ui,sans-serif;}
+.egm-in{max-width:1440px;margin:0 auto;height:70px;display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.egm-btn{height:46px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:16px;text-decoration:none;white-space:nowrap;line-height:1;}
+.egm-trips{background:#6A48F4;color:#fff !important;padding:0 18px;}
+.egm-trips:hover{background:#635CA8;}
+.egm-right{display:flex;gap:8px;}
+.egm-call{background:#f3f4f6;color:#374151 !important;padding:0 14px;}
+.egm-wa{background:#25D366;color:#fff !important;padding:0 16px;}
+.egm-wa:hover{background:#1DA851;}
+.egm-btn i{font-size:18px;}
+.eg-hdr-enq{display:none;}
+body:has(input:focus,textarea:focus,select:focus) .egm-bar,body:has(input:focus,textarea:focus,select:focus) #sticky-bar{display:none !important;}
+.eg-logo-go{transition:color .3s ease;}
+#navbar:not(.scrolled) .eg-logo-go{color:#fff !important;}
+.eg-hero-cta{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:22px;background:#6A48F4;color:#fff !important;font-weight:700;font-size:18px;min-height:54px;padding:0 30px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.35);text-decoration:none;font-family:'Plus Jakarta Sans',system-ui,sans-serif;}
+.eg-hero-cta:hover{background:#635CA8;}
+.eg-more summary{cursor:pointer;color:#6A48F4;font-weight:700;font-size:15px;list-style:none;padding:6px 0;}
+.eg-more summary::-webkit-details-marker{display:none;}
+.eg-more summary:before{content:"+ ";}
+.eg-more[open] summary:before{content:"- ";}
+@media (max-width:1023px){
+  .eg-hdr-enq{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;margin-right:8px;border-radius:999px;background:#6A48F4;color:#fff !important;font-weight:700;font-size:14px;white-space:nowrap;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.15);}
+}
+@media (max-width:440px){
+  .eg-hdr-enq{padding:0 12px;margin-right:4px;min-height:42px;}
+  .search-btn-mobile,.lg\:hidden > button[onclick="toggleSearchModal()"]{padding:0 !important;width:42px;height:42px;min-height:42px !important;justify-content:center;gap:0 !important;}
+  .search-btn-mobile span,.lg\:hidden > button[onclick="toggleSearchModal()"] > span{display:none !important;}
+  .eg-hdr-enq + button, .eg-hdr-enq + .search-btn-mobile{margin-left:0;}
+}
+@media (max-width:379px){
+  .lg\:hidden > .eg-hdr-enq ~ button[onclick="toggleSearchModal()"]{display:none !important;}
+}
+@media (max-width:767px){
+  .eg-note,[data-tour] [data-field="status"],[data-tour] [data-field="date"]{font-size:14px !important;letter-spacing:.02em !important;}
+  form label{font-size:14px !important;}
+  span.eg-gst{display:block;white-space:normal !important;}
+  .mouse-container{display:none !important;}
+  .egm-btn{font-size:15px;}
+}
+@media (max-width:374px){
+  .egm-trips{padding:0 12px;}
+  .egm-call{padding:0 12px;}
+  .egm-wa{padding:0 12px;}
+}
+</style>
 </head>
 <body class="bg-gray-50 pt-[80px] md:pt-[100px]"> 
 
@@ -299,11 +351,12 @@
                         <a href="../about-us.html" class="nav-link font-bold lg:text-[12px] xl:text-[13px] tracking-widest uppercase hover:-translate-y-0.5 transform transition-transform min-h-[48px] flex items-center">About Us</a>
                         <a href="../blogs.html" class="nav-link font-bold lg:text-[12px] xl:text-[13px] tracking-widest uppercase hover:-translate-y-0.5 transform transition-transform min-h-[48px] flex items-center text-elder-primary" style="color: #6A48F4;">Blogs</a>
                         <a href="../contact.html" class="nav-link font-bold lg:text-[12px] xl:text-[13px] tracking-widest uppercase hover:-translate-y-0.5 transform transition-transform min-h-[48px] flex items-center">Contact Us</a>
-                        <button onclick="toggleModal()" class="bg-elder-primary hover:bg-elder-secondary text-white lg:px-5 xl:px-8 py-3 rounded-full font-bold transition-all shadow-lg transform hover:-translate-y-1 whitespace-nowrap lg:text-[15px] min-h-[48px]">Enquire Now</button>
+                        <a href="https://api.whatsapp.com/send/?phone=919187453465&text=%5BWebsite%5D%20General%20enquiry%20-%20Hi%2C%20I%27d%20like%20to%20know%20more%20about%20your%20upcoming%20trips.&type=phone_number&app_absent=0" target="_blank" rel="noopener" data-eg-enq="1" class="bg-elder-primary hover:bg-elder-secondary text-white lg:px-5 xl:px-8 py-3 rounded-full font-bold transition-all shadow-lg transform hover:-translate-y-1 whitespace-nowrap lg:text-[15px] min-h-[48px]" style="display:inline-flex;align-items:center;justify-content:center;">Enquire Now</a>
                     </nav>
 
                     <!-- Mobile Search Bar -->
                     <div class="flex items-center lg:hidden ml-2">
+                        <a href="https://api.whatsapp.com/send/?phone=919187453465&text=%5BWebsite%5D%20General%20enquiry%20-%20Hi%2C%20I%27d%20like%20to%20know%20more%20about%20your%20upcoming%20trips.&type=phone_number&app_absent=0" target="_blank" rel="noopener" data-eg-enq="1" class="eg-hdr-enq">Enquire Now</a>
                         <button onclick="toggleSearchModal()" aria-label="Search Tours" class="flex items-center gap-2 bg-gray-100 hover:bg-gray-200 border border-gray-200 px-5 py-2.5 rounded-full text-gray-600 hover:text-black transition-colors duration-300 shadow-sm min-h-[48px]">
                             <i class="fas fa-search text-[16px]"></i>
                             <span class="text-[15px] font-semibold tracking-wide">Search</span>
@@ -325,7 +378,7 @@
             <a href="../contact.html" class="mobile-link text-3xl font-serif text-black hover:text-elder-primary transition-colors py-2">Contact Us</a>
             <div class="w-24 h-px bg-gray-200 my-4"></div>
             <div class="flex flex-col gap-4 w-72">
-                <a href="https://api.whatsapp.com/send/?phone=919187453465&text=Hello%2C%0A%0AI%E2%80%99m+reaching+out+from+ElderGo+website.%0A%0AI%E2%80%99d+like+to+know+more+about+your+upcoming+trips%21&type=phone_number&app_absent=0" class="flex items-center justify-center gap-3 text-black border border-gray-300 py-4 rounded-full hover:bg-green-50 hover:border-green-400 transition-all font-semibold text-[17px]" target="_blank"><i class="fab fa-whatsapp text-2xl text-green-500"></i> WhatsApp</a>
+                <a href="https://api.whatsapp.com/send/?phone=919187453465&text=%5BWebsite%5D%20General%20enquiry%20-%20Hi%2C%20I%27d%20like%20to%20know%20more%20about%20your%20upcoming%20trips.&type=phone_number&app_absent=0" class="flex items-center justify-center gap-3 text-black border border-gray-300 py-4 rounded-full hover:bg-green-50 hover:border-green-400 transition-all font-semibold text-[17px]" target="_blank"><i class="fab fa-whatsapp text-2xl text-green-500"></i> WhatsApp</a>
                 <a href="tel:+919036862200" class="flex items-center justify-center gap-3 bg-elder-primary text-white py-4 rounded-full hover:bg-elder-secondary transition-all font-semibold text-[17px]"><i class="fas fa-phone-alt" style="transform: scaleX(-1);"></i> Call Now</a>
             </div>
         </div>
@@ -546,7 +599,7 @@
             <h2 class="text-3xl md:text-4xl font-serif text-black mb-4">Plan Your Next Vacation</h2>
             <p class="text-gray-500 mb-8 font-medium">Speak to our travel experts today to customize your perfect getaway.</p>
             <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
-                <a href="https://api.whatsapp.com/send/?phone=919187453465&text=Hello%2C%0A%0AI%E2%80%99m+reaching+out+from+ElderGo+website.%0A%0AI%E2%80%99d+like+to+know+more+about+your+upcoming+trips%21&type=phone_number&app_absent=0" target="_blank" class="w-full sm:w-auto bg-[#25D366] text-white px-8 py-3.5 rounded-full font-bold hover:bg-[#1DA851] transition-all shadow-md flex items-center justify-center gap-2 text-sm md:text-base">
+                <a href="https://api.whatsapp.com/send/?phone=919187453465&text=%5BWebsite%5D%20General%20enquiry%20-%20Hi%2C%20I%27d%20like%20to%20know%20more%20about%20your%20upcoming%20trips.&type=phone_number&app_absent=0" target="_blank" class="w-full sm:w-auto bg-[#25D366] text-white px-8 py-3.5 rounded-full font-bold hover:bg-[#1DA851] transition-all shadow-md flex items-center justify-center gap-2 text-sm md:text-base">
                     <i class="fab fa-whatsapp text-lg"></i> WhatsApp Us
                 </a>
                 <a href="tel:+919036862200" class="w-full sm:w-auto border-2 border-elder-primary bg-white hover:bg-elder-primary text-elder-primary hover:text-white px-8 py-3 rounded-full font-bold transition-all flex items-center justify-center gap-2 text-sm md:text-base">
@@ -617,7 +670,7 @@
                     <a href="tel:+919036862200" class="text-sm md:text-[16px] hover:text-white transition-colors inline-flex items-center gap-2 w-fit">
                         <i class="fas fa-phone-alt text-elder-primary" style="transform: scaleX(-1);"></i> +91 90368 62200
                     </a>
-                    <a href="https://api.whatsapp.com/send/?phone=919187453465&text=Hello%2C%0A%0AI%E2%80%99m+reaching+out+from+ElderGo+website.%0A%0AI%E2%80%99d+like+to+know+more+about+your+upcoming+trips%21&type=phone_number&app_absent=0" target="_blank" class="text-sm md:text-[16px] hover:text-white transition-colors inline-flex items-center gap-2 w-fit">
+                    <a href="https://api.whatsapp.com/send/?phone=919187453465&text=%5BWebsite%5D%20General%20enquiry%20-%20Hi%2C%20I%27d%20like%20to%20know%20more%20about%20your%20upcoming%20trips.&type=phone_number&app_absent=0" target="_blank" class="text-sm md:text-[16px] hover:text-white transition-colors inline-flex items-center gap-2 w-fit">
                         <i class="fab fa-whatsapp text-green-500 text-lg"></i> WhatsApp Us
                     </a>
                     <a href="mailto:travel@eldergo.in" class="text-sm md:text-[16px] hover:text-white transition-colors inline-flex items-center gap-2 w-fit">
@@ -637,7 +690,7 @@
                     <p class="text-[12px] md:text-[14px] text-gray-500">
                         © 2026 ElderGo Private Limited. All Rights Reserved.
                     </p>
-                    <p class="text-[11px] md:text-[13px] text-gray-500">
+                    <p class="text-[11px] md:text-[13px] text-gray-500 eg-note">
                         CIN: U79110KL2024PTC091163 <span class="hidden md:inline mx-2">|</span><br class="md:hidden"> GSTIN: 32AAICE5592N1Z5
                     </p>
                 </div>
@@ -653,14 +706,6 @@
     </footer>
 
     <!-- Floating Buttons Container -->
-    <div class="z-50 relative">
-        <a href="https://api.whatsapp.com/send/?phone=919187453465&text=Hello%2C%0A%0AI%E2%80%99m+reaching+out+from+ElderGo+website.%0A%0AI%E2%80%99d+like+to+know+more+about+your+upcoming+trips%21&type=phone_number&app_absent=0" target="_blank" class="whatsapp-float" aria-label="WhatsApp Chat">
-            <i class="fab fa-whatsapp text-3xl md:text-4xl"></i>
-        </a>
-        <a href="tel:+919036862200" class="call-float" aria-label="Call Us">
-            <i class="fas fa-phone-alt text-xl md:text-2xl" style="transform: scaleX(-1);"></i>
-        </a>
-    </div>
 
     <!-- Global Search Modal -->
     <div id="search-modal" class="fixed inset-0 z-[6000] bg-white/95 backdrop-blur-xl opacity-0 invisible transition-all duration-300 flex flex-col items-center pt-16 md:pt-20 px-4 overflow-y-auto">
@@ -748,120 +793,16 @@
     </script>
     <script src="/js/search.js" defer></script>
 
-    <!-- =============================================================== -->
-    <!-- CONTEXTUAL ENQUIRY POP-UP (Supabase lead intake -> contact_callback) -->
-    <!-- Self-contained + self-wiring: finds every "Enquire Now" link and opens this modal. -->
-    <!-- Detects page context from the URL; records it so the lead shows WHERE it came from. -->
-    <!-- =============================================================== -->
-    <div id="egq-overlay" class="egq-overlay" role="dialog" aria-modal="true" aria-labelledby="egq-title">
-      <div class="egq-card">
-        <button type="button" class="egq-close" aria-label="Close" onclick="closeEnquireModal()">&times;</button>
-        <h3 id="egq-title" class="egq-title">Plan Your Trip</h3>
-        <p class="egq-sub">Leave your details and our senior travel experts will call you back.</p>
-        <form id="egq-form" class="egq-form" novalidate>
-          <input type="text" name="company_website" class="egq-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <label class="egq-label">Full Name *</label>
-          <input type="text" name="full_name" class="egq-input" placeholder="e.g. Rajesh Kumar" required>
-          <label class="egq-label">Phone Number *</label>
-          <input type="tel" name="phone" class="egq-input" placeholder="+91 XXXXX XXXXX" required>
-          <label class="egq-label">Best Time to Call</label>
-          <select name="best_time" class="egq-input">
-            <option value="Anytime" selected>Anytime</option>
-            <option value="Morning (9 AM - 12 PM)">Morning (9 AM - 12 PM)</option>
-            <option value="Afternoon (12 PM - 4 PM)">Afternoon (12 PM - 4 PM)</option>
-            <option value="Evening (4 PM - 8 PM)">Evening (4 PM - 8 PM)</option>
-          </select>
-          <label class="egq-label">Email <span style="font-weight:400;text-transform:none;letter-spacing:0;color:#9ca3af;">(optional)</span></label>
-          <input type="email" name="email" class="egq-input" placeholder="rajesh@example.com">
-          <label class="egq-label">Specific Requirements <span style="font-weight:400;text-transform:none;letter-spacing:0;color:#9ca3af;">(optional)</span></label>
-          <textarea name="requirements" maxlength="900" data-eg-max="900" rows="3" class="egq-input" placeholder="e.g. Wheelchair assistance needed, Jain food preferred..."></textarea>
-          <button type="submit" class="egq-submit">Request Callback</button>
-          <p class="egq-msg" style="display:none;"></p>
-        </form>
-      </div>
-    </div>
-    <style>
-      .egq-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:99999;padding:16px;}
-      .egq-overlay.egq-open{display:flex;}
-      .egq-card{background:#fff;border-radius:20px;max-width:460px;width:100%;max-height:92vh;overflow-y:auto;padding:24px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.3);font-family:'Plus Jakarta Sans',sans-serif;}
-      .egq-close{position:absolute;top:12px;right:12px;width:40px;height:40px;border:none;background:#f3f4f6;border-radius:50%;font-size:24px;line-height:1;color:#555;cursor:pointer;}
-      .egq-close:hover{background:#e5e7eb;}
-      .egq-title{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;color:#111827;margin:0 4px 4px 0;padding-right:36px;}
-      .egq-sub{color:#6b7280;font-size:14px;margin:0 0 14px;line-height:1.5;}
-      .egq-form{display:flex;flex-direction:column;}
-      .egq-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#6b7280;margin-top:12px;margin-bottom:5px;}
-      .egq-input{width:100%;background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;font-size:16px;color:#111827;outline:none;box-sizing:border-box;font-family:inherit;}
-      .egq-input:focus{border-color:#6A48F4;background:#fff;}
-      .egq-submit{margin-top:18px;background:#6A48F4;color:#fff;font-weight:700;border:none;border-radius:12px;padding:14px;font-size:15px;cursor:pointer;}
-      .egq-submit:hover{background:#635CA8;}
-      .egq-submit:disabled{opacity:.7;cursor:default;}
-      .egq-hp{display:none !important;}
-      .egq-msg{text-align:center;font-size:15px;font-weight:700;margin-top:12px;line-height:1.4;}
-      @media (max-width:480px){ .egq-card{padding:20px;border-radius:16px;} .egq-title{font-size:24px;} }
-    </style>
-    <script>
-    (function(){
-      function ctx(){
-        var seg=(location.pathname.split('/').pop()||'').toLowerCase().replace(/\.html?$/,'');
-        var tours={'bali':'Bali','bhutan':'Bhutan','andaman':'Andaman','leh-ladakh':'Leh Ladakh','weekend-getaways-coorg':'Coorg','cop-landing-page-coorg':'Coorg'};
-        var listings={'domestic-tours':'Domestic Tours','international-tours':'International Tours','weekend-getaways':'Weekend Getaways','spiritual-journeys':'Spiritual Journeys'};
-        if(tours[seg]) return {label:tours[seg],type:'tour'};
-        if(listings[seg]) return {label:listings[seg],type:'listing'};
-        return {label:'General',type:'general'};
-      }
-      var C=ctx();
-      function setHeading(){ var t=document.getElementById('egq-title'); if(t) t.textContent=(C.type==='tour')?('Enquire about '+C.label):'Plan Your Trip'; }
-      window.openEnquireModal=function(){ var o=document.getElementById('egq-overlay'); if(!o) return; setHeading(); o.classList.add('egq-open'); document.body.style.overflow='hidden'; };
-      window.closeEnquireModal=function(){ var o=document.getElementById('egq-overlay'); if(!o) return; o.classList.remove('egq-open'); document.body.style.overflow=''; };
-      function wire(){
-        document.querySelectorAll('a, button').forEach(function(el){
-          if(/^enquire now$/i.test((el.textContent||'').replace(/\s+/g,' ').trim())){
-            el.removeAttribute('onclick');
-            el.addEventListener('click',function(e){ e.preventDefault(); openEnquireModal(); });
-          }
-        });
-        var o=document.getElementById('egq-overlay');
-        if(o) o.addEventListener('click',function(e){ if(e.target===o) closeEnquireModal(); });
-        document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeEnquireModal(); });
-        setHeading();
-        var f=document.getElementById('egq-form');
-        if(f) f.addEventListener('submit',function(e){
-          e.preventDefault();
-          var btn=f.querySelector('.egq-submit'); var orig=btn.innerHTML; var msg=f.querySelector('.egq-msg');
-          function egqErr(t){ msg.style.display='block'; msg.style.color='#dc2626'; msg.textContent=t; }
-          var nameV=f.full_name.value.trim(), phoneV=f.phone.value.trim(), emailV=f.email.value.trim();
-          if(!nameV){ egqErr('Please enter your name.'); f.full_name.focus(); return; }
-          var phoneDigits=phoneV.replace(/[^0-9]/g,'');
-          if(window.egValidPhone ? !window.egValidPhone(phoneV) : (/[A-Za-z]/.test(phoneV) || phoneDigits.length<10 || phoneDigits.length>13)){ egqErr('Please enter a 10-digit mobile number'); f.phone.focus(); return; }
-          if(emailV && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailV)){ egqErr('Please enter a valid email address, or leave it blank.'); f.email.focus(); return; }
-          btn.innerHTML='Sending...'; btn.disabled=true; msg.style.display='none';
-          var d=Object.fromEntries(new FormData(f).entries());
-          var userReq=(d.requirements||'').trim();
-          var payload={
-            form_type:'contact_callback',
-            full_name:d.full_name||'',
-            phone:d.phone||'',
-            best_time:d.best_time||'',
-            email:d.email||'',
-            requirements:'Enquiry from: '+C.label+(userReq?(' — '+userReq):''),
-            company_website:d.company_website||'',
-            source_page:location.href
-          };
-          fetch('https://mennzivtgtvtnuomsbma.supabase.co/functions/v1/web-lead-intake',{
-            method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)
-          })
-          .then(function(r){ return r.json().catch(function(){ return {ok:r.ok}; }); })
-          .then(function(data){
-            if(data&&data.ok){ msg.style.display='block'; msg.style.color='#16a34a'; msg.textContent="Thank you! We've received your request."; f.reset(); setTimeout(closeEnquireModal,3000); }
-            else { msg.style.display='block'; msg.style.color='#dc2626'; msg.textContent='Oops! There was a problem. Please try again.'; }
-          })
-          .catch(function(){ msg.style.display='block'; msg.style.color='#dc2626'; msg.textContent='Connection error. Please try again.'; })
-          .finally(function(){ btn.innerHTML=orig; btn.disabled=false; });
-        });
-      }
-      if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',wire); else wire();
-    })();
-    </script>
 
+<!-- ONE BOTTOM BAR (Q1993/Q1994, 4 Dec 2026): Call + WhatsApp + See Trips on every page -->
+<div id="eg-bar" class="egm-bar" role="navigation" aria-label="Quick contact">
+  <div class="egm-in">
+    <a href="../tours.html" class="egm-btn egm-trips">See Trips</a>
+    <div class="egm-right">
+      <a href="tel:+919036862200" class="egm-btn egm-call" aria-label="Call us"><i class="fas fa-phone-alt" style="transform:scaleX(-1);"></i><span>Call</span></a>
+      <a href="https://api.whatsapp.com/send/?phone=919187453465&text=%5BWebsite%5D%20General%20enquiry%20-%20Hi%2C%20I%27d%20like%20to%20know%20more%20about%20your%20upcoming%20trips.&type=phone_number&app_absent=0" target="_blank" rel="noopener" class="egm-btn egm-wa" aria-label="WhatsApp us"><i class="fab fa-whatsapp"></i><span>WhatsApp</span></a>
+    </div>
+  </div>
+</div>
 </body>
 </html>

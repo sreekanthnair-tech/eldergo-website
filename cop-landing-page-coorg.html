@@ -464,6 +464,58 @@
             z-index: 5000;
         }
     </style>
+<style id="eg-mobile-look">
+/* CONTENT-JOB Q1993/Q1994 (4 Dec 2026): phone look fixes - one bottom bar, bigger price notes, header Enquire on phones */
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom));}
+.float-btn,.whatsapp-float,.call-float,.phone-float{display:none !important;}
+#sticky-bar{transform:none !important;height:auto !important;}
+#sticky-bar > div{height:auto !important;min-height:70px;padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom));}
+body:has(#sticky-bar){padding-bottom:calc(100px + env(safe-area-inset-bottom));}
+.egm-bar{position:fixed;left:0;right:0;bottom:0;z-index:90;background:#fff;border-top:1px solid #e5e7eb;box-shadow:0 -4px 15px rgba(0,0,0,.06);padding:0 16px env(safe-area-inset-bottom);font-family:'Plus Jakarta Sans',system-ui,sans-serif;}
+.egm-in{max-width:1440px;margin:0 auto;height:70px;display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.egm-btn{height:46px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:16px;text-decoration:none;white-space:nowrap;line-height:1;}
+.egm-trips{background:#6A48F4;color:#fff !important;padding:0 18px;}
+.egm-trips:hover{background:#635CA8;}
+.egm-right{display:flex;gap:8px;}
+.egm-call{background:#f3f4f6;color:#374151 !important;padding:0 14px;}
+.egm-wa{background:#25D366;color:#fff !important;padding:0 16px;}
+.egm-wa:hover{background:#1DA851;}
+.egm-btn i{font-size:18px;}
+.eg-hdr-enq{display:none;}
+body:has(input:focus,textarea:focus,select:focus) .egm-bar,body:has(input:focus,textarea:focus,select:focus) #sticky-bar{display:none !important;}
+.eg-logo-go{transition:color .3s ease;}
+#navbar:not(.scrolled) .eg-logo-go{color:#fff !important;}
+.eg-hero-cta{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:22px;background:#6A48F4;color:#fff !important;font-weight:700;font-size:18px;min-height:54px;padding:0 30px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.35);text-decoration:none;font-family:'Plus Jakarta Sans',system-ui,sans-serif;}
+.eg-hero-cta:hover{background:#635CA8;}
+.eg-more summary{cursor:pointer;color:#6A48F4;font-weight:700;font-size:15px;list-style:none;padding:6px 0;}
+.eg-more summary::-webkit-details-marker{display:none;}
+.eg-more summary:before{content:"+ ";}
+.eg-more[open] summary:before{content:"- ";}
+@media (max-width:1023px){
+  .eg-hdr-enq{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;margin-right:8px;border-radius:999px;background:#6A48F4;color:#fff !important;font-weight:700;font-size:14px;white-space:nowrap;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.15);}
+}
+@media (max-width:440px){
+  .eg-hdr-enq{padding:0 12px;margin-right:4px;min-height:42px;}
+  .search-btn-mobile,.lg\:hidden > button[onclick="toggleSearchModal()"]{padding:0 !important;width:42px;height:42px;min-height:42px !important;justify-content:center;gap:0 !important;}
+  .search-btn-mobile span,.lg\:hidden > button[onclick="toggleSearchModal()"] > span{display:none !important;}
+  .eg-hdr-enq + button, .eg-hdr-enq + .search-btn-mobile{margin-left:0;}
+}
+@media (max-width:379px){
+  .lg\:hidden > .eg-hdr-enq ~ button[onclick="toggleSearchModal()"]{display:none !important;}
+}
+@media (max-width:767px){
+  .eg-note,[data-tour] [data-field="status"],[data-tour] [data-field="date"]{font-size:14px !important;letter-spacing:.02em !important;}
+  form label{font-size:14px !important;}
+  span.eg-gst{display:block;white-space:normal !important;}
+  .mouse-container{display:none !important;}
+  .egm-btn{font-size:15px;}
+}
+@media (max-width:374px){
+  .egm-trips{padding:0 12px;}
+  .egm-call{padding:0 12px;}
+  .egm-wa{padding:0 12px;}
+}
+</style>
 </head>
 
 <body class="bg-elder-warm">
@@ -535,10 +587,12 @@
                         <a href="#booking-widget" class="bg-elder-success hover:bg-elder-success-dark text-white lg:px-5 xl:px-8 lg:py-2.5 xl:py-3 rounded-full font-bold transition-all shadow-md transform hover:-translate-y-0.5 whitespace-nowrap lg:text-sm flex items-center gap-2">
                             <i class="fas fa-gift"></i> Gift This Trip
                         </a>
-                    </nav>-->
+                    -->
+                    </nav>
 
                         <!-- Mobile Search Bar -->
                         <div class="flex items-center lg:hidden ml-2">
+                        <a href="https://api.whatsapp.com/send/?phone=919187453465&text=%5BWebsite%5D%20Coorg%20-%20Hi%2C%20I%27d%20like%20to%20know%20more%20about%20the%20Coorg%20weekend%20getaway.&type=phone_number&app_absent=0" target="_blank" rel="noopener" data-eg-enq="1" class="eg-hdr-enq">Enquire Now</a>
                             <button onclick="toggleSearchModal()" aria-label="Search Tours"
                                 class="search-btn-mobile border flex items-center gap-2 px-4 py-2 rounded-full transition-colors duration-300 shadow-sm">
                                 <i class="fas fa-search text-sm"></i>
@@ -572,7 +626,7 @@
         <div class="w-24 h-px bg-gray-200 my-4"></div>
 
         <div class="flex flex-col gap-4 w-64">
-            <a href="https://api.whatsapp.com/send/?phone=919187453465&text=Hello%2C%0A%0AI%E2%80%99m+reaching+out+from+ElderGo+website.%0A%0AI%E2%80%99d+like+to+know+more+about+your+upcoming+trips%21&type=phone_number&app_absent=0"
+            <a href="https://api.whatsapp.com/send/?phone=919187453465&text=%5BWebsite%5D%20Coorg%20-%20Hi%2C%20I%27d%20like%20to%20know%20more%20about%20your%20upcoming%20trips.&type=phone_number&app_absent=0"
                 class="flex items-center justify-center gap-3 text-black border border-gray-300 py-3 rounded-full hover:bg-green-50 hover:border-green-400 transition-all font-semibold"
                 target="_blank"><i class="fab fa-whatsapp text-xl text-green-500"></i> WhatsApp</a>
             <a href="tel:+919036862200"
@@ -655,7 +709,7 @@
                     <div class="flex justify-between items-start border-b border-gray-100 pb-4 mb-4">
                         <div>
                             <span
-                                class="block text-gray-500 text-[10px] uppercase tracking-widest mb-1 font-bold">Duration</span>
+                                class="block text-gray-500 text-[10px] uppercase tracking-widest mb-1 font-bold eg-note">Duration</span>
                             <span
                                 class="font-bold text-[14px] md:text-[15px] flex items-center gap-1.5 text-gray-900"><i
                                     class="far fa-clock text-elder-primary"></i> 3 Days / 2 Nights</span>
@@ -699,7 +753,7 @@
 
                     <div class="mt-1 hidden lg:block">
                         <span class="text-[11px] text-gray-500 font-medium">Prefer to chat first?</span>
-                        <a href="https://api.whatsapp.com/send/?phone=919187453465&text=Hi!%20I%E2%80%99m%20looking%20at%20the%20Coorg%20Weekend%20Getaway%20on%20your%20website%20(3%20Days%2C%20%E2%82%B914%2C999).%20Could%20you%20tell%20me%20more%3F&type=phone_number&app_absent=0"
+                        <a href="https://api.whatsapp.com/send/?phone=919187453465&text=%5BWebsite%5D%20Coorg%20-%20Hi%21%20I%E2%80%99m%20looking%20at%20the%20Coorg%20Weekend%20Getaway%20on%20your%20website%20%283%20Days%2C%20%E2%82%B914%2C999%29.%20Could%20you%20tell%20me%20more%3F&type=phone_number&app_absent=0"
                             target="_blank"
                             class="block text-[12px] text-gray-600 hover:text-elder-primary transition-colors font-bold mt-0.5">
                             💬 Talk to our travel expert &rarr;
@@ -1310,7 +1364,7 @@
                                                 <span class="font-bold text-gray-900 text-sm">Jun 14-16</span>
                                             </div>
                                             <span
-                                                class="text-[11px] font-bold text-red-500 bg-red-50 px-2 py-1 rounded">6
+                                                class="text-[11px] font-bold text-red-500 bg-red-50 px-2 py-1 rounded eg-note">6
                                                 seats left</span>
                                         </label>
                                     </div>
@@ -1326,7 +1380,7 @@
                                                 <span class="font-bold text-gray-900 text-sm">Jun 28-30</span>
                                             </div>
                                             <span
-                                                class="text-[11px] font-bold text-amber-600 bg-amber-50 px-2 py-1 rounded">14
+                                                class="text-[11px] font-bold text-amber-600 bg-amber-50 px-2 py-1 rounded eg-note">14
                                                 seats left</span>
                                         </label>
                                     </div>
@@ -1342,7 +1396,7 @@
                                                 <span class="font-bold text-gray-900 text-sm">Jul 12-14</span>
                                             </div>
                                             <span
-                                                class="text-[11px] font-bold text-green-600 bg-green-50 px-2 py-1 rounded">20
+                                                class="text-[11px] font-bold text-green-600 bg-green-50 px-2 py-1 rounded eg-note">20
                                                 seats left</span>
                                         </label>
                                     </div>
@@ -1491,7 +1545,7 @@
                     <div class="text-center mt-2 border-t border-gray-100 pt-4">
                         <span class="text-[11px] md:text-[12px] text-gray-400 font-medium block mb-1">Prefer to chat
                             first?</span>
-                        <a href="https://api.whatsapp.com/send/?phone=919187453465&text=Hi!%20I%E2%80%99m%20looking%20at%20the%20Coorg%20Weekend%20Getaway%20on%20your%20website%20(3%20Days%2C%20%E2%82%B914%2C999).%20Could%20you%20tell%20me%20more%3F&type=phone_number&app_absent=0"
+                        <a href="https://api.whatsapp.com/send/?phone=919187453465&text=%5BWebsite%5D%20Coorg%20-%20Hi%21%20I%E2%80%99m%20looking%20at%20the%20Coorg%20Weekend%20Getaway%20on%20your%20website%20%283%20Days%2C%20%E2%82%B914%2C999%29.%20Could%20you%20tell%20me%20more%3F&type=phone_number&app_absent=0"
                             target="_blank"
                             class="inline-block text-[12px] md:text-[13px] text-gray-500 hover:text-elder-primary transition-colors font-semibold bg-gray-50 px-4 py-2 rounded-full border border-gray-200 shadow-sm">
                             💬 Talk to our travel expert
@@ -1797,7 +1851,7 @@
 
             <div class="text-center mt-1">
                 <span class="text-[11px] md:text-xs text-gray-400 font-medium">Have questions?</span>
-                <a href="https://api.whatsapp.com/send/?phone=919187453465&text=Hi!%20I%E2%80%99m%20looking%20at%20the%20Coorg%20Weekend%20Getaway%20on%20your%20website%20(3%20Days%2C%20%E2%82%B914%2C999).%20Could%20you%20tell%20me%20more%3F&type=phone_number&app_absent=0"
+                <a href="https://api.whatsapp.com/send/?phone=919187453465&text=%5BWebsite%5D%20Coorg%20-%20Hi%21%20I%E2%80%99m%20looking%20at%20the%20Coorg%20Weekend%20Getaway%20on%20your%20website%20%283%20Days%2C%20%E2%82%B914%2C999%29.%20Could%20you%20tell%20me%20more%3F&type=phone_number&app_absent=0"
                     target="_blank"
                     class="inline-block text-[11px] md:text-[12px] text-gray-500 hover:text-elder-primary transition-colors font-semibold mt-1 ml-1 bg-white px-3 py-1 rounded-full border border-gray-100">
                     💬 Talk to us
@@ -1813,7 +1867,7 @@
             class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 w-full h-[70px] md:h-[80px] flex justify-between items-center">
             <div class="flex flex-col">
                 <span class="font-bold text-gray-900 text-lg md:text-2xl leading-none">₹14,999<span
-                        class="text-[11px] md:text-sm font-medium text-gray-500">/parent</span></span>
+                        class="text-[11px] md:text-sm font-medium text-gray-500 eg-note">/parent</span></span>
             </div>
             <div class="flex gap-2 sm:gap-3">
                 <a href="tel:+919036862200"
@@ -1824,6 +1878,9 @@
                 <!--  <a href="https://payments.cashfree.com/forms/weekendgetaways" target="_blank" id="footer-gift-btn-sticky" class="bg-elder-success hover:bg-elder-success-dark text-white px-5 md:px-8 h-11 md:h-12 rounded-full font-bold flex items-center justify-center gap-2 transition-colors text-[14px] md:text-base shadow-sm">
                     <i class="fas fa-gift"></i> Gift This Trip
                 </a>-->
+                <a href="https://api.whatsapp.com/send/?phone=919187453465&text=%5BWebsite%5D%20Coorg%20-%20Hi%2C%20I%27d%20like%20to%20know%20more%20about%20the%20Coorg%20weekend%20getaway.&type=phone_number&app_absent=0" target="_blank" rel="noopener" class="bg-[#25D366] hover:bg-[#1DA851] text-white px-5 h-11 rounded-xl font-bold flex items-center justify-center gap-2 transition-colors shadow-sm" style="font-size:16px;background:#25D366;color:#fff;" aria-label="WhatsApp us">
+                    <i class="fab fa-whatsapp text-lg"></i> WhatsApp
+                </a>
             </div>
         </div>
     </div>
