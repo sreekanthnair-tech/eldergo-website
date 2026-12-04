@@ -46,7 +46,7 @@
     <!-- Pre-compiled Stylesheet (Replaces Tailwind CDN) -->
     <link rel="stylesheet" href="css/styles.css">
     <script>
-        tailwind.config = {
+        if (window.tailwind) tailwind.config = {
             theme: {
                 extend: {
                     colors: {
@@ -133,6 +133,7 @@
         }
         .whatsapp-float:hover, .call-float:hover { transform: scale(1.1); }
     </style>
+    <style>@media (max-width:767px){.contact-form input,.contact-form select,.contact-form textarea,.ajax-form input,.ajax-form select,.ajax-form textarea,.waitlist-form input,.waitlist-form select,.waitlist-form textarea{font-size:16px!important}}</style>
 </head>
 <body class="antialiased bg-gray-50 pt-[90px] md:pt-[100px]"> 
 
