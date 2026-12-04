@@ -417,9 +417,6 @@ body:has(input:focus,textarea:focus,select:focus) .egm-bar,body:has(input:focus,
                     <div class="relative h-[250px] md:h-[280px] w-full overflow-hidden">
                     <img src="assets/tours/vietnam.webp" loading="lazy" alt="Vietnam" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" width="1920" height="960">
                         <div class="absolute inset-0 bg-black/10 transition-opacity"></div>
-                        <div class="absolute top-4 left-4 bg-black/80 text-white px-3 py-1.5 rounded-full text-[13px] font-medium shadow-md flex items-center gap-2">
-                            <i class="fas fa-plane"></i> <span data-field="date">Feb 2027</span>
-                        </div>
                         <div class="absolute top-4 right-4 bg-amber-500 text-white px-3 py-1.5 rounded-full text-[12px] font-bold shadow-md uppercase tracking-wide eg-note" data-field="status">
                             Launching Soon
                         </div>
@@ -1072,7 +1069,7 @@ body:has(input:focus,textarea:focus,select:focus) .egm-bar,body:has(input:focus,
     <script>
     (function(){
       const TOUR_DATA = {
-        "vietnam":            { status:"launching-soon", dateISO:"2027-02-01", priceSort:"999998", date:"Feb 2027",       price:"Price TBD",       badgeText:"Launching Soon",      badge:"amber" },
+        "vietnam":            { status:"launching-soon", dateISO:"2027-02-01", priceSort:"999998", date:null,             price:"Price TBD",       badgeText:"Launching Soon",      badge:"amber" },
         "bhutan":             { status:"launching-soon", dateISO:"2027-12-31", priceSort:"999998", date:null,             price:"Price TBD",       badgeText:"Launching Soon",      badge:"amber" },
         "china":              { status:"launching-soon", dateISO:"2027-12-31", priceSort:"999998", date:null,             price:"Price TBD",       badgeText:"Launching Soon",      badge:"amber" },
       };
