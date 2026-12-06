@@ -65,11 +65,6 @@
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
-  <url>
-    <loc>https://www.eldergo.in/fair-usage-policy.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
-  </url>
 
   <!-- Individual Destination Pages -->
   <url>

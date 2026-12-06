@@ -155,6 +155,19 @@
         }
         .call-float:hover { transform: scale(1.1); }
 
+        /* Policy content (CONTENT-JOB M-004630) */
+        .pc-main { min-width: 0; }
+        .pc-table { border-collapse: collapse; }
+        .pc-table th, .pc-table td { vertical-align: top; }
+        .pc-link { text-decoration: underline; overflow-wrap: anywhere; }
+        @media (max-width: 640px) {
+            .pc-table thead { display: none; }
+            .pc-table, .pc-table tbody, .pc-table tr, .pc-table td { display: block; width: 100%; }
+            .pc-table tr { padding: .5rem 0; }
+            .pc-table td { padding: .25rem .75rem; }
+            .pc-table td::before { content: attr(data-label); display: block; font-weight: 700; color: #111827; }
+        }
+
         /* Custom Content Formatting for Terms */
         .terms-content ul { list-style-type: none; padding-left: 0; margin-bottom: 1.5rem; color: #374151; }
         .terms-content li { 
@@ -341,204 +354,249 @@ body:has(input:focus,textarea:focus,select:focus) .egm-bar,body:has(input:focus,
         <aside class="hidden lg:block w-1/4 sticky top-32 bg-white rounded-3xl p-6 shadow-sm border border-gray-100 h-fit max-h-[80vh] overflow-y-auto no-scrollbar">
             <h2 class="font-serif text-xl font-bold text-gray-900 mb-6 border-b border-gray-100 pb-4">Table of Contents</h2>
             <nav class="flex flex-col space-y-1">
-                <a href="#sec-1" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">1. Introduction</a>
-                <a href="#sec-2" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">2. Information We Collect</a>
-                <a href="#sec-3" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">3. How We Use Your Info</a>
-                <a href="#sec-4" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">4. Sharing Your Information</a>
-                <a href="#sec-5" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">5. Data Security</a>
-                <a href="#sec-6" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">6. Your Rights & Choices</a>
-                <a href="#sec-7" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">7. Retention of Data</a>
-                <a href="#sec-8" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">8. Cookies & Tracking</a>
-                <a href="#sec-9" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">9. Third-Party Links</a>
-                <a href="#sec-10" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">10. Policy Updates</a>
-                <a href="#sec-11" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">11. Contact Us</a>
+                <a href="#sec-1" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">1. In short</a>
+                <a href="#sec-2" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">2. Who is responsible for your data</a>
+                <a href="#sec-3" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">3. What we collect, and why</a>
+                <a href="#sec-4" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">4. Your ID documents and Aadhaar</a>
+                <a href="#sec-5" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">5. Phone calls</a>
+                <a href="#sec-6" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">6. Trip photos and videos</a>
+                <a href="#sec-7" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">7. Who we share your data with</a>
+                <a href="#sec-8" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">8. Data stored outside India</a>
+                <a href="#sec-9" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">9. How long we keep data</a>
+                <a href="#sec-10" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">10. Marketing messages</a>
+                <a href="#sec-11" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">11. Your rights</a>
+                <a href="#sec-12" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">12. How we protect data</a>
+                <a href="#sec-13" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">13. Children</a>
+                <a href="#sec-14" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">14. Language and changes</a>
+                <a href="#sec-15" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">15. Your consent</a>
             </nav>
         </aside>
 
-        <!-- Terms Content Area -->
-        <div class="w-full lg:w-3/4 bg-white rounded-[2rem] p-6 md:p-12 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 terms-content">
+        <!-- Policy Content Area -->
+        <div class="w-full lg:w-3/4 pc-main bg-white rounded-[2rem] p-6 md:p-12 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 terms-content">
             
+            <div class="mb-8 border-b border-gray-100 pb-6">
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4"><strong>ElderGo Senior Tours Private Limited</strong> (formerly Eldaura Senior Adventures Private Limited)</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">CIN U79110KL2024PTC091163 | Registered office: 93 Sreenilayam, Merarannur, Karamana, Thiruvananthapuram, Kerala 695002</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">Works from: Bengaluru, Karnataka | Website: www.eldergo.in</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">Last updated: 6 December 2026</p>
+            </div>
+
             <!-- Section 1 -->
             <section id="sec-1" class="mb-8 scroll-mt-32 border-b border-gray-100 pb-6">
                 <div class="flex items-center gap-4 mb-5">
-                    <span class="w-10 h-10 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">1</span>
-                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">Introduction</h2>
+                    <span class="w-10 h-10 shrink-0 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">1</span>
+                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">In short</h2>
                 </div>
-                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">
-                    <strong>ElderGo Senior Tours Private Limited</strong> ("ElderGo," "we," "us," or "our") is committed to protecting the privacy of our customers and website visitors. This Privacy Policy explains how we collect, use, disclose, and safeguard your personal information when you use our services.
-                </p>
-                <p class="text-sm md:text-base text-gray-600 leading-relaxed">
-                    By accessing our website or engaging with our services, you agree to the terms outlined in this Privacy Policy.
-                </p>
+                <ul class="text-sm md:text-base text-gray-600 mb-5">
+                    <li>We collect the details we need to plan your trip, keep you safe, take payment and meet tax and travel rules.</li>
+                    <li>We do not sell your data. We do not use your ID documents for marketing.</li>
+                    <li>All phone calls with our team are recorded.</li>
+                    <li>Aadhaar is optional; we never keep the full number - only a masked copy for your trip, deleted 60 days after you return.</li>
+                    <li>We use your photos in our marketing only if you tick "yes", and send trip news in line with section 10.</li>
+                    <li>You can ask to see, correct or delete your data, and complain to us or to the Data Protection Board of India.</li>
+                    <li>Contact: our Grievance Officer, Anu - <a href="mailto:anusree.ravikumar@eldergo.in" class="text-elder-primary pc-link">anusree.ravikumar@eldergo.in</a>.</li>
+                </ul>
             </section>
 
             <!-- Section 2 -->
             <section id="sec-2" class="mb-8 scroll-mt-32 border-b border-gray-100 pb-6">
                 <div class="flex items-center gap-4 mb-5">
-                    <span class="w-10 h-10 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">2</span>
-                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">Information We Collect</h2>
+                    <span class="w-10 h-10 shrink-0 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">2</span>
+                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">Who is responsible for your data</h2>
                 </div>
-                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-5">
-                    We collect various types of information to enhance your travel experience, including:
-                </p>
-                
-                <h3 class="text-lg md:text-xl font-bold font-sans text-gray-800 mt-6 mb-3">2.1. Personal Information</h3>
-                <ul class="text-sm md:text-base text-gray-600">
-                    <li>Name, age, and gender</li>
-                    <li>Contact details (email, phone number, address)</li>
-                    <li>Payment and billing information</li>
-                    <li>Passport and identification details (for international trips)</li>
-                    <li>Emergency contact information</li>
-                </ul>
-
-                <h3 class="text-lg md:text-xl font-bold font-sans text-gray-800 mt-6 mb-3">2.2. Travel Preferences and Booking Details</h3>
-                <ul class="text-sm md:text-base text-gray-600">
-                    <li>Destination preferences</li>
-                    <li>Trip history and feedback</li>
-                    <li>Special dietary or medical requirements (if voluntarily provided)</li>
-                </ul>
-
-                <h3 class="text-lg md:text-xl font-bold font-sans text-gray-800 mt-6 mb-3">2.3. Device and Usage Data</h3>
-                <ul class="text-sm md:text-base text-gray-600">
-                    <li>IP address, browser type, and device information</li>
-                    <li>Website browsing activity and interactions</li>
-                    <li>Cookies and tracking technologies</li>
-                </ul>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">ElderGo Senior Tours Private Limited decides why and how your personal data is used (we are the "Data Fiduciary"). Companies that store or process data for us on our instructions ("processors") are listed in section 7.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4"><strong>Grievance Officer and privacy contact:</strong> Anusree Ravikumar (Anu), Co-founder, ElderGo Senior Tours Private Limited, <a href="mailto:anusree.ravikumar@eldergo.in" class="text-elder-primary pc-link">anusree.ravikumar@eldergo.in</a>, +91 90368 62200, address as above.</p>
             </section>
 
             <!-- Section 3 -->
             <section id="sec-3" class="mb-8 scroll-mt-32 border-b border-gray-100 pb-6">
                 <div class="flex items-center gap-4 mb-5">
-                    <span class="w-10 h-10 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">3</span>
-                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">How We Use Your Information</h2>
+                    <span class="w-10 h-10 shrink-0 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">3</span>
+                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">What we collect, and why</h2>
                 </div>
-                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-5">
-                    We use the collected information to provide and improve our services, including:
-                </p>
-                <ul class="text-sm md:text-base text-gray-600">
-                    <li>Processing travel bookings and payments</li>
-                    <li>Personalizing travel experiences based on preferences</li>
-                    <li>Sending trip confirmations, updates, and important notifications</li>
-                    <li>Enhancing customer support and service delivery</li>
-                    <li>Marketing promotions, special offers, and newsletters (with your consent)</li>
-                    <li>Ensuring safety and emergency contact support during trips</li>
-                    <li>Complying with legal and regulatory requirements</li>
-                </ul>
+                <div class="overflow-x-auto mb-5 rounded-xl border border-gray-200">
+                    <table class="pc-table w-full text-left text-sm md:text-base text-gray-600">
+                        <thead class="bg-elder-surface text-gray-900"><tr><th class="p-3 font-bold border-b border-gray-200">What</th><th class="p-3 font-bold border-b border-gray-200">Why we need it</th><th class="p-3 font-bold border-b border-gray-200">Where it comes from</th></tr></thead>
+                        <tbody>
+                            <tr class="border-b border-gray-100"><td class="p-3" data-label="What">Name, phone number, WhatsApp number, email, city</td><td class="p-3" data-label="Why we need it">To answer your enquiry, call you back, send quotations and trip messages</td><td class="p-3" data-label="Where it comes from">You (website form, WhatsApp, phone, ads forms)</td></tr>
+                            <tr class="border-b border-gray-100"><td class="p-3" data-label="What">Each traveller's name, gender, date of birth / age</td><td class="p-3" data-label="Why we need it">Bookings, room sharing, airline and hotel names, age-based fares and insurance</td><td class="p-3" data-label="Where it comes from">You or the booker</td></tr>
+                            <tr class="border-b border-gray-100"><td class="p-3" data-label="What">Address</td><td class="p-3" data-label="Why we need it">Invoices, travel insurance, some bookings</td><td class="p-3" data-label="Where it comes from">You</td></tr>
+                            <tr class="border-b border-gray-100"><td class="p-3" data-label="What">ID documents: passport (photo page) for overseas trips; Aadhaar or any government photo ID for domestic trips; PAN for overseas trips</td><td class="p-3" data-label="Why we need it">Flights, hotels, visas, travel insurance, TCS tax filing in your name</td><td class="p-3" data-label="Where it comes from">You (upload or WhatsApp)</td></tr>
+                            <tr class="border-b border-gray-100"><td class="p-3" data-label="What">Visa details and photos the embassy asks for</td><td class="p-3" data-label="Why we need it">Visa applications</td><td class="p-3" data-label="Where it comes from">You</td></tr>
+                            <tr class="border-b border-gray-100"><td class="p-3" data-label="What">Health self-declaration (every traveller, at booking); doctor's fit-to-travel note (travellers 75+ and high-altitude trips); mobility and diet needs, medicines</td><td class="p-3" data-label="Why we need it">Your safety on the trip; checking the trip suits you; telling hotels/airlines about wheelchair or diet needs</td><td class="p-3" data-label="Where it comes from">You</td></tr>
+                            <tr class="border-b border-gray-100"><td class="p-3" data-label="What">Emergency contact (name, relation, phone)</td><td class="p-3" data-label="Why we need it">To reach your family if something happens on the trip</td><td class="p-3" data-label="Where it comes from">You</td></tr>
+                            <tr class="border-b border-gray-100"><td class="p-3" data-label="What">Payment details: amount, date, payment reference, the bank account a transfer came from</td><td class="p-3" data-label="Why we need it">To record payments and send refunds back the same way</td><td class="p-3" data-label="Where it comes from">You, our payment gateway, our bank</td></tr>
+                            <tr class="border-b border-gray-100"><td class="p-3" data-label="What">Call recordings and their written transcripts</td><td class="p-3" data-label="Why we need it">Service quality, training, correct records, settling disputes (section 5)</td><td class="p-3" data-label="Where it comes from">Calls with our team</td></tr>
+                            <tr class="border-b border-gray-100"><td class="p-3" data-label="What">WhatsApp and email messages with us</td><td class="p-3" data-label="Why we need it">Your booking record; a written cancel message sets your cancellation time</td><td class="p-3" data-label="Where it comes from">You</td></tr>
+                            <tr class="border-b border-gray-100"><td class="p-3" data-label="What">Trip photos and videos</td><td class="p-3" data-label="Why we need it">Sharing trip memories with the group (section 6)</td><td class="p-3" data-label="Where it comes from">Our tour manager</td></tr>
+                            <tr class="border-b border-gray-100"><td class="p-3" data-label="What">Website data: IP address, device and browser, pages visited, cookies</td><td class="p-3" data-label="Why we need it">Running the website, security, understanding which pages and ads work</td><td class="p-3" data-label="Where it comes from">Your browser</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">We use health details only for your trip and its safety, show them only to the staff and tour manager who need them, and never for marketing.</p>
             </section>
 
             <!-- Section 4 -->
             <section id="sec-4" class="mb-8 scroll-mt-32 border-b border-gray-100 pb-6">
                 <div class="flex items-center gap-4 mb-5">
-                    <span class="w-10 h-10 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">4</span>
-                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">Sharing Your Information</h2>
+                    <span class="w-10 h-10 shrink-0 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">4</span>
+                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">Your ID documents and Aadhaar</h2>
                 </div>
-                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">
-                    We do not sell or rent your personal data. However, we may share your information with:
-                </p>
-                <ul class="text-sm md:text-base text-gray-600">
-                    <li><strong>Travel Partners & Service Providers:</strong> Hotels, airlines, transport providers, and local tour operators to facilitate bookings.</li>
-                    <li><strong>Third-Party Payment Processors:</strong> Secure processing of transactions.</li>
-                    <li><strong>Legal & Compliance Authorities:</strong> When required by law, or to protect our rights, customers, and business.</li>
-                </ul>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">4.1 <strong>Automated check.</strong> When you send us a passport, PAN or ID, an automated (AI) service checks that the document is readable and meets travel rules, and copies the details into your booking. This service runs in India and keeps nothing after the check. A member of our team reviews any rejection if you ask.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">4.2 <strong>Aadhaar is optional.</strong> You may give any other government photo ID instead (voter ID, driving licence, passport). If you give Aadhaar, we read the secure QR code and keep only the <strong>last 4 digits</strong> of the number in your booking record. Hotels often ask for guests' ID, so we also keep a <strong>masked</strong> image of your Aadhaar - the first 8 digits hidden - to share with the hotels on your trip. We keep this masked image for your trip only and delete it 60 days after you return. We never store or show your full Aadhaar number.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">4.3 <strong>How long we keep document images.</strong> Document images are deleted 60 days after your trip ends (or 60 days after a cancellation and refund are closed). We keep only the typed details we need longer: your PAN and invoice for tax records, and other details as in section 9.</p>
             </section>
 
             <!-- Section 5 -->
             <section id="sec-5" class="mb-8 scroll-mt-32 border-b border-gray-100 pb-6">
                 <div class="flex items-center gap-4 mb-5">
-                    <span class="w-10 h-10 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">5</span>
-                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">Data Security</h2>
+                    <span class="w-10 h-10 shrink-0 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">5</span>
+                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">Phone calls</h2>
                 </div>
-                <p class="text-sm md:text-base text-gray-600 leading-relaxed">
-                    We implement strict security measures to protect your personal data from unauthorized access, alteration, disclosure, or destruction. These include encryption, secure servers, and limited access control.
-                </p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">Calls to and from ElderGo's sales and service team are recorded and turned into written text (transcripts), including by an AI transcription service in India. We use them to give you correct information and good service, to keep your booking and enquiry details right, to train our team, and to resolve any complaint or dispute. Only authorised ElderGo staff and our service providers working under contract can access them, and every access is logged. We keep recordings for 12 months and transcripts for 3 years, then delete them (longer only if needed for an open complaint, dispute or legal reason). All our phone calls are recorded - this applies to customers, partners and everyone we speak with. If you do not want to be recorded, please write to us on WhatsApp or email instead of calling. You can ask for a copy of your call, or ask us to correct a transcript, by writing to our Grievance Officer.</p>
             </section>
 
             <!-- Section 6 -->
             <section id="sec-6" class="mb-8 scroll-mt-32 border-b border-gray-100 pb-6">
                 <div class="flex items-center gap-4 mb-5">
-                    <span class="w-10 h-10 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">6</span>
-                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">Your Rights & Choices</h2>
+                    <span class="w-10 h-10 shrink-0 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">6</span>
+                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">Trip photos and videos</h2>
                 </div>
-                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">
-                    You have the right to:
-                </p>
-                <ul class="text-sm md:text-base text-gray-600">
-                    <li>Access, update, or correct your personal data.</li>
-                    <li>Request the deletion of your information, subject to legal obligations.</li>
-                    <li>Opt-out of marketing communications at any time.</li>
-                    <li>Withdraw consent where applicable.</li>
-                </ul>
-                <p class="text-sm md:text-base text-gray-600 leading-relaxed mt-5">
-                    To exercise your rights, contact us at <a href="mailto:travel@eldergo.in" class="text-elder-primary font-bold hover:underline">travel@eldergo.in</a>.
-                </p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">Our tour manager takes group photos and videos and shares them only with the travellers of that trip, through a shared album link.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">We use photos or videos in which you can be recognised for our website, social media or ads only if you said "yes" by ticking the box for this on the booking form (next to accepting our terms). Without that tick, we do not use them. You can withdraw your "yes" at any time; we then stop using them in new posts and ads.</p>
             </section>
 
             <!-- Section 7 -->
             <section id="sec-7" class="mb-8 scroll-mt-32 border-b border-gray-100 pb-6">
                 <div class="flex items-center gap-4 mb-5">
-                    <span class="w-10 h-10 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">7</span>
-                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">Retention of Data</h2>
+                    <span class="w-10 h-10 shrink-0 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">7</span>
+                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">Who we share your data with</h2>
                 </div>
-                <p class="text-sm md:text-base text-gray-600 leading-relaxed">
-                    We retain personal data only for as long as necessary to fulfill the purposes outlined in this Privacy Policy or as required by law.
-                </p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">We share only what each party needs:</p>
+                <ul class="text-sm md:text-base text-gray-600 mb-5">
+                    <li><strong>Travel service providers:</strong> airlines, hotels, transport companies, local tour partners (DMCs), guides - to deliver your trip.</li>
+                    <li><strong>Visa agencies and embassies</strong> - for visa applications.</li>
+                    <li><strong>Insurers</strong> - for travel insurance (compulsory on overseas trips).</li>
+                    <li><strong>Hotels on your trip</strong> - the masked Aadhaar image or other ID they ask for at check-in.</li>
+                    <li><strong>Banks and our payment gateway</strong> - to take payments and make refunds.</li>
+                    <li><strong>Tax authorities</strong> - GST and TCS filings (with your PAN for overseas trips).</li>
+                    <li><strong>Our service providers (processors)</strong> who work for us under contract: cloud database and file storage; AI document check (India); call transcription (Sarvam AI, India); WhatsApp messaging service; email and office tools; customer-call and lead-management software; invoicing software.</li>
+                    <li><strong>Police, courts or regulators</strong> when the law requires.</li>
+                </ul>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">We do not sell or rent your personal data, and we do not share your ID documents for anyone's marketing.</p>
             </section>
 
             <!-- Section 8 -->
             <section id="sec-8" class="mb-8 scroll-mt-32 border-b border-gray-100 pb-6">
                 <div class="flex items-center gap-4 mb-5">
-                    <span class="w-10 h-10 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">8</span>
-                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">Cookies & Tracking Technologies</h2>
+                    <span class="w-10 h-10 shrink-0 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">8</span>
+                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">Data stored outside India</h2>
                 </div>
-                <p class="text-sm md:text-base text-gray-600 leading-relaxed">
-                    We use cookies to enhance your browsing experience. You can manage cookie preferences through your browser settings.
-                </p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">Most of our data is stored in India. Some service providers (for example email and office tools, and airlines and hotels abroad for overseas trips) store or process data outside India. Indian law allows this except to countries the government restricts. We use providers under contract with security safeguards.</p>
             </section>
 
             <!-- Section 9 -->
             <section id="sec-9" class="mb-8 scroll-mt-32 border-b border-gray-100 pb-6">
                 <div class="flex items-center gap-4 mb-5">
-                    <span class="w-10 h-10 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">9</span>
-                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">Third-Party Links</h2>
+                    <span class="w-10 h-10 shrink-0 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">9</span>
+                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">How long we keep data</h2>
                 </div>
-                <p class="text-sm md:text-base text-gray-600 leading-relaxed">
-                    Our website may contain links to third-party sites. We are not responsible for their privacy practices and encourage you to review their policies before providing personal data.
-                </p>
+                <div class="overflow-x-auto mb-5 rounded-xl border border-gray-200">
+                    <table class="pc-table w-full text-left text-sm md:text-base text-gray-600">
+                        <thead class="bg-elder-surface text-gray-900"><tr><th class="p-3 font-bold border-b border-gray-200">Data</th><th class="p-3 font-bold border-b border-gray-200">How long</th></tr></thead>
+                        <tbody>
+                            <tr class="border-b border-gray-100"><td class="p-3" data-label="Data">ID document images</td><td class="p-3" data-label="How long">Deleted 60 days after the trip ends</td></tr>
+                            <tr class="border-b border-gray-100"><td class="p-3" data-label="Data">Aadhaar</td><td class="p-3" data-label="How long">Last 4 digits kept with your booking record; masked image (first 8 digits hidden) deleted 60 days after you return; full number never kept</td></tr>
+                            <tr class="border-b border-gray-100"><td class="p-3" data-label="Data">Call recordings / transcripts</td><td class="p-3" data-label="How long">12 months / 3 years</td></tr>
+                            <tr class="border-b border-gray-100"><td class="p-3" data-label="Data">AI document-check log (no images, no ID numbers)</td><td class="p-3" data-label="How long">1 year</td></tr>
+                            <tr class="border-b border-gray-100"><td class="p-3" data-label="Data">PAN, invoices, payment and tax records</td><td class="p-3" data-label="How long">As long as tax and company law require (up to 8 years)</td></tr>
+                            <tr class="border-b border-gray-100"><td class="p-3" data-label="Data">Booking records</td><td class="p-3" data-label="How long">8 years, as tax and company law require</td></tr>
+                            <tr class="border-b border-gray-100"><td class="p-3" data-label="Data">Enquiries that never became a booking</td><td class="p-3" data-label="How long">Kept while you have not told us STOP or "not interested". Once a year we send one "still interested?" message. Deleted if you say no, or if you do not reply to us for 3 years.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4"><strong>After your trip:</strong> your details are seen only by the ElderGo staff who need them to look after your trip. A few days after your trip ends (within 2 to 10 days, depending on the team), your booking and details are removed from the everyday screens of our sales, operations and customer care teams. After that, only our management and accounts teams can see your past bookings, to keep our records.</p>
             </section>
 
             <!-- Section 10 -->
             <section id="sec-10" class="mb-8 scroll-mt-32 border-b border-gray-100 pb-6">
                 <div class="flex items-center gap-4 mb-5">
-                    <span class="w-10 h-10 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">10</span>
-                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">Policy Updates</h2>
+                    <span class="w-10 h-10 shrink-0 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">10</span>
+                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">Marketing messages</h2>
                 </div>
-                <p class="text-sm md:text-base text-gray-600 leading-relaxed">
-                    We may update this Privacy Policy periodically. Changes will be posted on our website with the updated revision date.
-                </p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">We send trip news and offers by WhatsApp, SMS, email or phone.</p>
+                <ul class="text-sm md:text-base text-gray-600 mb-5">
+                    <li><strong>Until 13 May 2027:</strong> we send trip news to people who have enquired with us. Every such message has a one-tap STOP.</li>
+                    <li><strong>From 13 May 2027:</strong> we send trip news only to people who have ticked "send me trip news" - on our enquiry form or in their first WhatsApp reply to us.</li>
+                </ul>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">You can stop marketing messages at any time by tapping or replying STOP, or by telling your travel consultant. Trip and payment messages for an active booking are not marketing and continue.</p>
             </section>
 
             <!-- Section 11 -->
-            <section id="sec-11" class="scroll-mt-32">
+            <section id="sec-11" class="mb-8 scroll-mt-32 border-b border-gray-100 pb-6">
                 <div class="flex items-center gap-4 mb-5">
-                    <span class="w-10 h-10 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">11</span>
-                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">Contact Us</h2>
+                    <span class="w-10 h-10 shrink-0 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">11</span>
+                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">Your rights</h2>
                 </div>
-                <div class="bg-gray-50 rounded-2xl p-5 md:p-6 border border-gray-100">
-                    <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">
-                        For any questions, please contact us at:
-                    </p>
-                    <div class="flex flex-col gap-3">
-                        <a href="mailto:travel@eldergo.in" class="flex items-center gap-3 text-sm md:text-base text-gray-700 hover:text-elder-primary transition-colors">
-                            <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm text-elder-primary"><i class="fas fa-envelope"></i></div>
-                            travel@eldergo.in
-                        </a>
-                        <a href="tel:+919036862200" class="flex items-center gap-3 text-sm md:text-base text-gray-700 hover:text-elder-primary transition-colors">
-                            <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm text-elder-primary"><i class="fas fa-phone-alt" style="transform: scaleX(-1);"></i></div>
-                            +91 90368 62200
-                        </a>
-                    </div>
-                </div>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">You can:</p>
+                <ul class="text-sm md:text-base text-gray-600 mb-5">
+                    <li><strong>see</strong> a summary of the personal data we hold about you and who we shared it with;</li>
+                    <li><strong>correct</strong> or update wrong or incomplete data;</li>
+                    <li><strong>delete</strong> your data when it is no longer needed - except what the law makes us keep (for example tax records);</li>
+                    <li><strong>withdraw consent</strong> where we rely on it - as easily as you gave it (this does not undo past use, and we may not be able to run a booking without the data it needs);</li>
+                    <li><strong>nominate</strong> a person to use these rights for you if you die or cannot act;</li>
+                    <li><strong>complain</strong> to our Grievance Officer. We reply within 90 days at most, and aim for much sooner. If you are not satisfied, you may complain to the <strong>Data Protection Board of India</strong>.</li>
+                </ul>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">To use any right, write to <a href="mailto:anusree.ravikumar@eldergo.in" class="text-elder-primary pc-link">anusree.ravikumar@eldergo.in</a> or WhatsApp +91 91874 53465. We may ask you to prove who you are.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4"><strong>Booking for someone else.</strong> If you book for your parents, family or friends, please make sure each traveller knows about this policy. We will also send it to each traveller's own phone. A son or daughter is not a legal guardian; each adult traveller decides for themselves.</p>
             </section>
+
+            <!-- Section 12 -->
+            <section id="sec-12" class="mb-8 scroll-mt-32 border-b border-gray-100 pb-6">
+                <div class="flex items-center gap-4 mb-5">
+                    <span class="w-10 h-10 shrink-0 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">12</span>
+                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">How we protect data</h2>
+                </div>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">Access only by personal login and only for staff who need it; every view of a document or call is logged; private storage with short-lived links; no ID images or numbers in logs; contracts with our service providers.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">If a data breach affects you, we will tell you without delay - what happened, what it means for you, what we are doing and what you should do - and report it to the authorities as the law requires (CERT-In within 6 hours; Data Protection Board).</p>
+            </section>
+
+            <!-- Section 13 -->
+            <section id="sec-13" class="mb-8 scroll-mt-32 border-b border-gray-100 pb-6">
+                <div class="flex items-center gap-4 mb-5">
+                    <span class="w-10 h-10 shrink-0 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">13</span>
+                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">Children</h2>
+                </div>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">Our trips are for adults: travellers aged 55 or above, and a companion aged 18 or above travelling with a senior with our permission. We do not knowingly collect data of children under 18.</p>
+            </section>
+
+            <!-- Section 14 -->
+            <section id="sec-14" class="mb-8 scroll-mt-32 border-b border-gray-100 pb-6">
+                <div class="flex items-center gap-4 mb-5">
+                    <span class="w-10 h-10 shrink-0 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">14</span>
+                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">Language and changes</h2>
+                </div>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">You can ask for this policy in Hindi, Kannada, Malayalam or Tamil.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">We may update this policy; the date at the top shows the latest version. If a change matters for you, we will tell you on WhatsApp or email.</p>
+            </section>
+
+            <!-- Section 15 -->
+            <section id="sec-15" class="mb-8 scroll-mt-32">
+                <div class="flex items-center gap-4 mb-5">
+                    <span class="w-10 h-10 shrink-0 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">15</span>
+                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">Your consent</h2>
+                </div>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">When you use our enquiry form, payment page or document upload, you confirm:</p>
+                <blockquote class="text-sm md:text-base text-gray-700 leading-relaxed mb-4 border-l-4 border-elder-primary bg-elder-surface rounded-r-xl px-4 py-3">"I have read ElderGo's Privacy Policy. I agree that ElderGo may use my details, and the details of the travellers I book for, to plan and run our trip, including an automated check of ID documents and recording of phone calls."</blockquote>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">Separate tick boxes, not ticked in advance:</p>
+                <blockquote class="text-sm md:text-base text-gray-700 leading-relaxed mb-4 border-l-4 border-elder-primary bg-elder-surface rounded-r-xl px-4 py-3">&#9744; Send me trip news on WhatsApp, SMS and email.</blockquote>
+                <blockquote class="text-sm md:text-base text-gray-700 leading-relaxed mb-4 border-l-4 border-elder-primary bg-elder-surface rounded-r-xl px-4 py-3">&#9744; ElderGo may use trip photos and videos in which I can be recognised on its website, social media and ads.</blockquote>
+            </section>
+
+            <div class="pt-6 border-t border-gray-100">
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">ElderGo Senior Tours Private Limited (formerly Eldaura Senior Adventures Private Limited).</p>
+            </div>
 
         </div>
     </main>
@@ -597,7 +655,6 @@ body:has(input:focus,textarea:focus,select:focus) .egm-bar,body:has(input:focus,
                     <h3 class="text-white font-bold text-lg mb-2">Support</h3>
                     <a href="terms-and-conditions.html" class="text-[15px] hover:text-white transition-colors inline-block w-fit">Terms & Conditions</a>
                     <a href="privacy-policy.html" class="text-[15px] hover:text-white transition-colors inline-block w-fit">Privacy Policy</a>
-                    <a href="fair-usage-policy.html" class="text-[15px] hover:text-white transition-colors inline-block w-fit">Fair Usage Policy</a>
                 </div>
 
                 <!-- Column 4: Contact Links -->

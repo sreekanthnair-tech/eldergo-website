@@ -155,6 +155,19 @@
         }
         .call-float:hover { transform: scale(1.1); }
 
+        /* Policy content (CONTENT-JOB M-004630) */
+        .pc-main { min-width: 0; }
+        .pc-table { border-collapse: collapse; }
+        .pc-table th, .pc-table td { vertical-align: top; }
+        .pc-link { text-decoration: underline; overflow-wrap: anywhere; }
+        @media (max-width: 640px) {
+            .pc-table thead { display: none; }
+            .pc-table, .pc-table tbody, .pc-table tr, .pc-table td { display: block; width: 100%; }
+            .pc-table tr { padding: .5rem 0; }
+            .pc-table td { padding: .25rem .75rem; }
+            .pc-table td::before { content: attr(data-label); display: block; font-weight: 700; color: #111827; }
+        }
+
         /* Custom Content Formatting for Terms */
         .terms-content ul { list-style-type: none; padding-left: 0; margin-bottom: 1.5rem; color: #374151; }
         .terms-content li { 
@@ -330,7 +343,7 @@ body:has(input:focus,textarea:focus,select:focus) .egm-bar,body:has(input:focus,
     <div class="relative bg-elder-surface pt-[120px] md:pt-[140px] pb-8 md:pb-12 overflow-hidden border-b border-gray-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
             <span class="text-elder-primary font-bold tracking-widest uppercase text-xs mb-3 block">Legal & Policies</span>
-            <h1 class="text-4xl md:text-6xl font-serif font-bold text-gray-900 mb-2">Terms and Conditions</h1>
+            <h1 class="text-4xl md:text-6xl font-serif font-bold text-gray-900 mb-2">Customer Terms and Conditions</h1>
         </div>
     </div>
 
@@ -341,218 +354,254 @@ body:has(input:focus,textarea:focus,select:focus) .egm-bar,body:has(input:focus,
         <aside class="hidden lg:block w-1/4 sticky top-32 bg-white rounded-3xl p-6 shadow-sm border border-gray-100 h-fit max-h-[80vh] overflow-y-auto no-scrollbar">
             <h2 class="font-serif text-xl font-bold text-gray-900 mb-6 border-b border-gray-100 pb-4">Table of Contents</h2>
             <nav class="flex flex-col space-y-1">
-                <a href="#sec-1" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">1. Introduction</a>
-                <a href="#sec-2" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">2. Eligibility</a>
-                <a href="#sec-3" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">3. Booking & Payments</a>
-                <a href="#sec-4" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">4. Cancellations & Refund</a>
-                <a href="#sec-5" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">5. Itinerary Modifications</a>
-                <a href="#sec-6" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">6. Group Conduct</a>
-                <a href="#sec-7" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">7. Health & Safety</a>
-                <a href="#sec-8" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">8. Liability & Responsibility</a>
-                <a href="#sec-9" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">9. Personal Data</a>
-                <a href="#sec-10" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">10. Media Usage</a>
-                <a href="#sec-11" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">11. Complaints & Disputes</a>
-                <a href="#sec-12" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">12. Shipping Policy</a>
-                <a href="#sec-13" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">13. Amendments</a>
-                <a href="#sec-14" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">14. Contact Us</a>
+                <a href="#sec-1" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">1. Who we are and what these terms cover</a>
+                <a href="#sec-2" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">2. Who can travel</a>
+                <a href="#sec-3" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">3. Prices</a>
+                <a href="#sec-4" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">4. How booking and payment work</a>
+                <a href="#sec-5" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">5. Your trip</a>
+                <a href="#sec-6" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">6. If you cancel</a>
+                <a href="#sec-7" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">7. If ElderGo cancels the trip</a>
+                <a href="#sec-8" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">8. Events outside anyone's control (disaster)</a>
+                <a href="#sec-9" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">9. Travel insurance</a>
+                <a href="#sec-10" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">10. Health and safety on the trip</a>
+                <a href="#sec-11" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">11. Our responsibility</a>
+                <a href="#sec-12" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">12. Photos, calls and your data</a>
+                <a href="#sec-13" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">13. Complaints</a>
+                <a href="#sec-14" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">14. Law and courts</a>
+                <a href="#sec-15" class="toc-link text-sm text-gray-600 hover:text-elder-primary hover:bg-gray-50 py-2.5 px-3 rounded-lg border-l-2 border-transparent transition-all">15. Other points</a>
             </nav>
         </aside>
 
-        <!-- Terms Content Area -->
-        <div class="w-full lg:w-3/4 bg-white rounded-[2rem] p-6 md:p-12 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 terms-content">
+        <!-- Policy Content Area -->
+        <div class="w-full lg:w-3/4 pc-main bg-white rounded-[2rem] p-6 md:p-12 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 terms-content">
             
+            <div class="mb-8 border-b border-gray-100 pb-6">
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4"><strong>ElderGo Senior Tours Private Limited</strong> (formerly Eldaura Senior Adventures Private Limited)</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">CIN U79110KL2024PTC091163 | Registered office: 93 Sreenilayam, Merarannur, Karamana, Thiruvananthapuram, Kerala 695002</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">Works from: Bengaluru, Karnataka | Email: <a href="mailto:travel@eldergo.in" class="text-elder-primary pc-link">travel@eldergo.in</a> | Phone: +91 90368 62200 | WhatsApp: +91 91874 53465</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">Last updated: 6 December 2026</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">These terms apply to bookings made on or after 6 December 2026. If you booked before, the terms you booked under still apply.</p>
+            </div>
+
             <!-- Section 1 -->
             <section id="sec-1" class="mb-8 scroll-mt-32 border-b border-gray-100 pb-6">
                 <div class="flex items-center gap-4 mb-5">
-                    <span class="w-10 h-10 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">1</span>
-                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">Introduction</h2>
+                    <span class="w-10 h-10 shrink-0 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">1</span>
+                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">Who we are and what these terms cover</h2>
                 </div>
-                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">
-                    Welcome to <strong>ElderGo Senior Tours Private Limited</strong> ("ElderGo," "we," "us," or "our"). By using our services, booking trips, or accessing our website, you agree to abide by these Terms & Conditions. Please read them carefully before proceeding.
-                </p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">1.1 "ElderGo", "we", "us" means ElderGo Senior Tours Private Limited (formerly Eldaura Senior Adventures Private Limited). Our name changed; the company, its registration number and its obligations are the same.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">1.2 "You" means each person who travels with us (a "traveller"), and the person who books for them (the "booker"), if different.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">1.3 We plan and run group tours in India and abroad for senior travellers. We sell by phone and WhatsApp. You pay us through our payment-gateway link or by bank transfer.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">1.4 Your contract with us is made of three documents, read together:</p>
+                <ul class="text-sm md:text-base text-gray-600 mb-5">
+                    <li>these Terms and Conditions;</li>
+                    <li>the itinerary and quotation for your trip (what is included, prices, and your trip's own cancellation table); and</li>
+                    <li>our Privacy Policy.</li>
+                </ul>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">If your trip's quotation or itinerary says something more specific than these terms (for example your exact cancellation amounts), the trip document wins for that point.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">1.5 Please read these terms before you pay. When you pay the booking advance, you confirm you have read and accepted them.</p>
             </section>
 
             <!-- Section 2 -->
             <section id="sec-2" class="mb-8 scroll-mt-32 border-b border-gray-100 pb-6">
                 <div class="flex items-center gap-4 mb-5">
-                    <span class="w-10 h-10 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">2</span>
-                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">Eligibility</h2>
+                    <span class="w-10 h-10 shrink-0 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">2</span>
+                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">Who can travel</h2>
                 </div>
-                <ul class="text-sm md:text-base text-gray-600 mb-5">
-                    <li>Our services are primarily designed for individuals aged 45 years and above.</li>
-                    <li>By booking with us, you confirm that you are in good health and capable of participating in group travel.</li>
-                    <li>Any specific medical conditions should be disclosed before booking.</li>
-                </ul>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">2.1 Our trips are designed for senior travellers. Anyone aged 55 or above can join.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">2.2 <strong>Companion.</strong> One younger adult (18 or above) may travel with a senior traveller as a companion - for example a spouse, son or daughter, or carer - on the same booking, only with ElderGo's permission given before booking. The companion follows these terms like every other traveller.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">2.3 Group trips involve walking, stairs, long coach journeys and fixed timings. Before you book, please think honestly about whether the trip suits your health. Our team will tell you how active each day is.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">2.4 <strong>Health declaration.</strong> At booking, every traveller fills in a short health self-declaration. In it, you must tell us about any medical condition, mobility need or diet need that could affect your trip, so we can plan for it or tell you honestly that the trip does not suit you.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">2.5 <strong>Doctor's fit-to-travel note.</strong> Travellers aged 75 or above, and every traveller on a high-altitude trip, must send us a note from their doctor saying they are fit to travel, before the second instalment is due.</p>
             </section>
 
             <!-- Section 3 -->
             <section id="sec-3" class="mb-8 scroll-mt-32 border-b border-gray-100 pb-6">
                 <div class="flex items-center gap-4 mb-5">
-                    <span class="w-10 h-10 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">3</span>
-                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">Booking & Payments</h2>
+                    <span class="w-10 h-10 shrink-0 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">3</span>
+                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">Prices</h2>
                 </div>
-                <ul class="text-sm md:text-base text-gray-600">
-                    <li>A booking is considered confirmed only upon full payment or an agreed-upon advance payment.</li>
-                    <li>Prices are subject to change based on availability and external factors.</li>
-                    <li>Payment can be made via online transfer, credit/debit card, or UPI.</li>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">3.1 Prices on our website and itineraries are per person for the <strong>land package</strong> (hotels, transport, sightseeing and the other items listed as included). <strong>Flights are extra</strong> and are quoted separately based on your date of departure and departure city.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">3.2 Taxes are added to the price as shown:</p>
+                <ul class="text-sm md:text-base text-gray-600 mb-5">
+                    <li>Domestic trips: GST at 5% on the package price.</li>
+                    <li>Overseas trips: GST at 5%, plus TCS (tax collected at source) at the rate set by income-tax law (2% today).</li>
                 </ul>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">3.3 TCS on overseas trips is not our charge. It is income tax collected in your name and paid to the government. We give you a TCS certificate (Form 133) so you can claim it in your income-tax return. Your PAN is needed for this.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">3.4 Once your booking is made, your price does not change because our prices change later. The one exception is tax: if the government changes the GST rate before you pay or cancel, the price before GST stays the same and only the GST follows the new rate - you pay or get back the difference.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">3.5 Flight prices are what the airline charges for your seat. Flight extras you choose (seat, meal, wheelchair, flexible-fare cover) are charged at the price shown when you ask for them.</p>
             </section>
 
             <!-- Section 4 -->
             <section id="sec-4" class="mb-8 scroll-mt-32 border-b border-gray-100 pb-6">
                 <div class="flex items-center gap-4 mb-5">
-                    <span class="w-10 h-10 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">4</span>
-                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">Cancellations & Refund Policy</h2>
+                    <span class="w-10 h-10 shrink-0 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">4</span>
+                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">How booking and payment work</h2>
                 </div>
-                <ul class="text-sm md:text-base text-gray-600">
-                    <li>Cancellations must be made in writing via email or WhatsApp, 14 days before trip start date.</li>
-                    <li>Refunds (if applicable) will be processed as per the <strong>cancellation policy</strong> outlined in the itinerary.</li>
-                    <li>ElderGo reserves the right to <strong>cancel trips due to unforeseen circumstances</strong> (natural disasters, government regulations, low participation, etc.), in which case, refunds or alternative arrangements will be provided.</li>
-                    <li>If a refund is approved, it will be credited to the original payment method within 14 days from the date of refund commitment.</li>
-                </ul>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">4.1 <strong>Booking advance.</strong> To book, you pay the booking advance shown on your quotation, for each traveller. On overseas trips with flights, the booking advance is usually the part of the air fare that the airline will not refund, because we ticket your flight straight away.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">4.2 <strong>When your booking is confirmed.</strong> Your booking is confirmed only when (a) the full booking advance has reached us, and (b) the travel documents we asked for have been received and checked. A part-payment of the advance does not confirm a booking.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">4.3 <strong>Instalment plan.</strong> After booking, we send you a payment plan with the amounts and due dates of the rest of your payments. Each due date is set a few days before a new cancellation period starts, so that what you have paid always covers what we would lose if you cancelled. Other dates only if you ask and ElderGo agrees.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">4.4 <strong>How to pay.</strong> Through the payment link we send you (valid for 15 days; we send a new one if it runs out), or by bank transfer to the ElderGo company bank account named on our messages. Please send us the payment screenshot or reference number. We never ask you to pay into a personal account.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">4.5 <strong>If a payment is missed.</strong> If a payment is not made by its due date, we may cancel the booking. The cancellation charge is the one for the date the payment was due (see section 6).</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">4.6 <strong>GST invoice.</strong> Your GST invoice is issued when all instalments are paid. Payment receipts are sent for every payment.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">4.7 <strong>Adding a traveller after booking.</strong> Before your booking is submitted, you may add a traveller by paying the extra advance. After that, an added traveller is a separate booking.</p>
             </section>
 
             <!-- Section 5 -->
             <section id="sec-5" class="mb-8 scroll-mt-32 border-b border-gray-100 pb-6">
                 <div class="flex items-center gap-4 mb-5">
-                    <span class="w-10 h-10 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">5</span>
-                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">Travel & Itinerary Modifications</h2>
+                    <span class="w-10 h-10 shrink-0 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">5</span>
+                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">Your trip</h2>
                 </div>
-                <ul class="text-sm md:text-base text-gray-600">
-                    <li>ElderGo strives to stick to the planned itinerary; however, <strong>modifications may occur</strong> due to weather, local regulations, or operational constraints.</li>
-                    <li>Travelers will be informed of any major changes in advance.</li>
-                </ul>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">5.1 <strong>What is included</strong> is listed in your itinerary. Anything not listed (personal expenses, tips not mentioned, optional activities, extra meals) is not included.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">5.2 <strong>Hotels.</strong> We name the star category of hotels, not the hotel. If we have to change a hotel, the new one will be of the same or a better standard.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">5.3 <strong>Changes we make.</strong> We work hard to run every trip as planned. If we must change your trip, the change will be equal or better. If a change may not suit you (a change of dates always counts), we will tell you on WhatsApp. From the day we tell you, you have 7 days (until 11:59 PM on day 7) to cancel and get all your money back, flights included. After those 7 days, the normal cancellation table applies.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">5.4 <strong>Small on-the-day changes</strong> for weather, road closures, local rules or safety (for example the order of sightseeing) may be made by the tour manager.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">5.5 <strong>Timings and late arrival.</strong> The coach leaves at the pickup time and waits up to 15 minutes; it may leave earlier when everyone for that coach is in. If you are more than 15 minutes late, we will help you with a cab or transfer to the hotel, at your own extra cost - the group does not wait. At the end of the trip, the coach leaves for the airport or station at the drop time and waits up to 15 minutes.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">5.6 <strong>Rooms.</strong> Rooms are shared by two travellers unless you pay the single-room supplement shown on your quotation.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">5.7 <strong>Travel documents.</strong> You must carry a valid ID or passport (and visa for overseas trips) for every traveller. For domestic trips, Aadhaar or any government photo ID is accepted. For overseas trips your passport must meet the destination's rules; we guide you on visas, but the visa decision is the embassy's, not ours. See our Privacy Policy for how we check and keep your documents.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">5.8 <strong>Conduct.</strong> Please respect fellow travellers, our tour manager, local people and local customs; keep to the group timings; and follow the tour manager's safety instructions.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">5.9 <strong>Serious disruption.</strong> If a traveller is violent or abusive, or puts other people in danger, the tour manager will first give a warning. If it happens again, the tour manager may remove that traveller from the trip. We then refund the unused land services (for example hotel nights) that we can still cancel with our vendors. The traveller's return travel is at their own cost.</p>
             </section>
 
             <!-- Section 6 -->
             <section id="sec-6" class="mb-8 scroll-mt-32 border-b border-gray-100 pb-6">
                 <div class="flex items-center gap-4 mb-5">
-                    <span class="w-10 h-10 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">6</span>
-                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">Group Travel Conduct</h2>
+                    <span class="w-10 h-10 shrink-0 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">6</span>
+                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">If you cancel</h2>
                 </div>
-                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">
-                    To ensure a <strong>safe and enjoyable travel experience</strong>, all participants must:
-                </p>
-                <ul class="text-sm md:text-base text-gray-600">
-                    <li>Respect fellow travelers, tour managers, and local communities.</li>
-                    <li>Adhere to group schedules to avoid inconvenience.</li>
-                    <li>Refrain from disruptive behavior.</li>
-                    <li>Follow all <strong>safety and health guidelines</strong> provided by ElderGo.</li>
-                    <li>Non-compliance may result in removal from the trip without a refund.</li>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">Every trip has its own <strong>cancellation table</strong>. You will find it on your itinerary, your quotation and your booking confirmation. Your booking keeps the table it was sold with.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">6.1 <strong>The table.</strong> For each set of dates, the table shows the exact amount in rupees per person that we keep for the land part if you cancel (at most 4 date ranges). The amount is never more than your own agreed land price. Your flight has its own line: it follows that airline's refund rules for your flight.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">EXAMPLE (sample trip only - your trip has its own amounts): Rajasthan, starting 18 Feb 2027, land price Rs 70,000 per person with GST, return flight Rs 18,000.</p>
+                <div class="overflow-x-auto mb-5 rounded-xl border border-gray-200">
+                    <table class="pc-table w-full text-left text-sm md:text-base text-gray-600">
+                        <thead class="bg-elder-surface text-gray-900"><tr><th class="p-3 font-bold border-b border-gray-200">If your cancel message reaches us</th><th class="p-3 font-bold border-b border-gray-200">We keep (land part, per person)</th></tr></thead>
+                        <tbody>
+                            <tr class="border-b border-gray-100"><td class="p-3" data-label="If your cancel message reaches us">Up to 3 Jan 2027</td><td class="p-3" data-label="We keep (land part, per person)">Rs 3,500</td></tr>
+                            <tr class="border-b border-gray-100"><td class="p-3" data-label="If your cancel message reaches us">4 Jan - 22 Jan 2027</td><td class="p-3" data-label="We keep (land part, per person)">Rs 24,500</td></tr>
+                            <tr class="border-b border-gray-100"><td class="p-3" data-label="If your cancel message reaches us">23 Jan - 1 Feb 2027</td><td class="p-3" data-label="We keep (land part, per person)">Rs 49,000</td></tr>
+                            <tr class="border-b border-gray-100"><td class="p-3" data-label="If your cancel message reaches us">2 Feb - 18 Feb 2027</td><td class="p-3" data-label="We keep (land part, per person)">Rs 70,000 (never more than your own agreed land price)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">Flight line: cancel up to 19 Jan 2027 - 80% of your flight price back; 20 Jan - 10 Feb - 50% back; from 11 Feb - nothing back.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">6.2 <strong>How to cancel.</strong> Send us a written message saying you want to cancel, from your registered WhatsApp number or registered email (the ones you booked with). The time your message reaches us sets the charge (India time; each day ends at 11:59 PM). If our team reads it later, you are never moved to a higher charge because of our delay. If your message is not clear, we will ask you to confirm in writing.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">6.3 <strong>One charge, one refund.</strong> We work out ONE charge: the land amount from your table + the part the airline keeps on that day + any extras that cannot be refunded (6.6). You get back what you paid minus that charge. If the charge is more than what you have paid, we will ask you to pay the difference.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">EXAMPLE: you paid Rs 62,000 and cancel on 20 Jan. Land Rs 24,500 + airline keeps Rs 9,000 = Rs 33,500. You get back Rs 28,500.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">6.4 <strong>When the refund reaches you.</strong> Within 7 working days (Monday to Friday, public holidays not counted) from the working day your message reached us. It goes back the same way you paid; if you paid in parts, your latest payment is returned first. If that way cannot take it back, we send it by bank transfer and may ask for your bank details.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">6.5 <strong>Special situations.</strong></p>
+                <ul class="text-sm md:text-base text-gray-600 mb-5">
+                    <li>Both people in a room cancel: each pays the normal charge.</li>
+                    <li>One of two people sharing a room cancels while the other still travels: the one who cancels pays the higher of the normal charge and the cost of their half of the room (the amount is printed on your table). If the other person also cancels later, both pay the normal charge and the first person gets back the extra.</li>
+                    <li>One traveller of a group booking cancels: that person's own charge applies; the others keep their booking.</li>
+                    <li>Someone else takes your seat: the charge does not go down.</li>
+                    <li>Single-room supplement: fully back if you cancel up to the date printed on your table; after that it follows the table.</li>
+                    <li>Medical emergency or death: the normal charge applies. With proof, we may reduce part of the charge.</li>
+                    <li>Not joining the trip, or leaving it midway: the land price is not refunded. Any airline taxes the airline refunds on unused flights are passed on when we receive them.</li>
+                    <li>Money that reaches us after you cancel: all money paid is counted; the charge does not change; the extra is refunded within 7 working days of reaching us.</li>
                 </ul>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">6.6 <strong>Never refunded.</strong> Flight extras (seat, meal, wheelchair, flexible-fare cover) we have already bought from the airline (if not yet bought, they are refunded); the part of the air fare the airline keeps; the land price after a no-show; any extra marked non-refundable on your quotation; and, on overseas trips, TCS already paid to the government in your name (claim it in your tax return with Form 133).</p>
             </section>
 
             <!-- Section 7 -->
             <section id="sec-7" class="mb-8 scroll-mt-32 border-b border-gray-100 pb-6">
                 <div class="flex items-center gap-4 mb-5">
-                    <span class="w-10 h-10 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">7</span>
-                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">Health & Safety</h2>
+                    <span class="w-10 h-10 shrink-0 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">7</span>
+                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">If ElderGo cancels the trip</h2>
                 </div>
-                <ul class="text-sm md:text-base text-gray-600">
-                    <li>Travelers must be medically fit to undertake trips.</li>
-                    <li>ElderGo provides basic medical assistance, but <strong>travelers must carry their own medications and insurance</strong>.</li>
-                    <li>In case of an emergency, we will arrange medical support, but expenses will be borne by the traveler.</li>
-                </ul>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">7.1 We do not cancel a trip because too few people have booked.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">7.2 If ElderGo ever cancels a trip, you get all your money back, flights included, within 7 working days of our cancel message.</p>
             </section>
 
             <!-- Section 8 -->
             <section id="sec-8" class="mb-8 scroll-mt-32 border-b border-gray-100 pb-6">
                 <div class="flex items-center gap-4 mb-5">
-                    <span class="w-10 h-10 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">8</span>
-                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">Liability & Responsibility</h2>
+                    <span class="w-10 h-10 shrink-0 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">8</span>
+                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">Events outside anyone's control (disaster)</h2>
                 </div>
-                <ul class="text-sm md:text-base text-gray-600">
-                    <li>ElderGo acts as a facilitator between travelers and service providers (hotels, transport, tour guides, etc.).</li>
-                    <li>We are not responsible for <strong>delays, cancellations, accidents, losses, or damages</strong> caused by third parties.</li>
-                    <li>Travelers are advised to have <strong>travel insurance</strong> for unforeseen circumstances.</li>
-                </ul>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">8.1 This covers a closure of the route or place by the government or the airline, or an official weather or health warning for your dates, so that the whole trip cannot run. A personal emergency of one traveller is not covered here - section 6 applies.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">8.2 You get a full refund, minus only listed items that we prove cannot be recovered (for example visa fees, insurance premium, and airline amounts that are non-refundable under airline rules). Or, if you prefer, a transferable credit of what you paid plus 10%, usable within 12 months. Any late refund from a vendor is passed on to you within 7 days of reaching us.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">8.3 If a flight is cancelled in such an event, the flight part is refunded at once at your table's airline rate.</p>
             </section>
 
             <!-- Section 9 -->
             <section id="sec-9" class="mb-8 scroll-mt-32 border-b border-gray-100 pb-6">
                 <div class="flex items-center gap-4 mb-5">
-                    <span class="w-10 h-10 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">9</span>
-                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">Use of Personal Data</h2>
+                    <span class="w-10 h-10 shrink-0 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">9</span>
+                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">Travel insurance</h2>
                 </div>
-                <ul class="text-sm md:text-base text-gray-600">
-                    <li>Personal data collected during bookings is used for travel arrangements and communication.</li>
-                    <li>We do not sell or rent your data.</li>
-                    <li>Read our <a href="privacy-policy.html" class="text-elder-primary font-bold hover:underline">Privacy Policy</a> for more details.</li>
-                </ul>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">9.1 <strong>Overseas trips - compulsory.</strong> Travel insurance covering medical care and trip cancellation is compulsory for every traveller on an overseas trip. Its price is shown on your quotation and is paid by you.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">9.2 <strong>Domestic trips.</strong> Travel insurance is not included in domestic trips. We strongly advise every traveller to hold insurance that covers medical care and trip cancellation.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">9.3 Insurers set their own age limits and conditions. If a traveller's age is found to be different from what was given, the booking is held until the quotation is corrected.</p>
             </section>
 
             <!-- Section 10 -->
             <section id="sec-10" class="mb-8 scroll-mt-32 border-b border-gray-100 pb-6">
                 <div class="flex items-center gap-4 mb-5">
-                    <span class="w-10 h-10 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">10</span>
-                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">Photography & Media Usage</h2>
+                    <span class="w-10 h-10 shrink-0 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">10</span>
+                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">Health and safety on the trip</h2>
                 </div>
-                <ul class="text-sm md:text-base text-gray-600">
-                    <li>Photos and videos taken during trips may be used for promotional purposes.</li>
-                    <li>If you do not wish to appear in promotional material, please inform us in advance.</li>
-                </ul>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">10.1 Please carry your own medicines (with spare stock and prescriptions) and tell us about any medical need before the trip.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">10.2 <strong>Medical assistance.</strong> When we say "medical assistance", we mean this: if you fall ill or are hurt on the trip, our tour manager will help you reach a doctor or hospital. We do not provide medical care ourselves. The cost of medical care, extra nights, transport or a return journey because of illness is paid by you or your insurer.</p>
             </section>
 
             <!-- Section 11 -->
             <section id="sec-11" class="mb-8 scroll-mt-32 border-b border-gray-100 pb-6">
                 <div class="flex items-center gap-4 mb-5">
-                    <span class="w-10 h-10 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">11</span>
-                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">Complaints & Disputes</h2>
+                    <span class="w-10 h-10 shrink-0 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">11</span>
+                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">Our responsibility</h2>
                 </div>
-                <ul class="text-sm md:text-base text-gray-600">
-                    <li>Any complaints should be raised <strong>during the trip</strong> so we can address them promptly.</li>
-                    <li>Disputes, if any, shall be resolved amicably. If unresolved, they will be subject to the jurisdiction of Bangalore, India courts.</li>
-                </ul>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">11.1 We are responsible for planning your trip with care and for providing the services in your itinerary through the hotels, transport companies, airlines, guides and local partners we choose.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">11.2 Airlines, hotels, transport companies and other service providers run their own services under their own rules. We are not responsible for loss caused only by their acts (for example a flight delay or cancellation by the airline), but we will help you deal with it and pass on any refund or compensation they give for you.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">11.3 <strong>Limit of our liability.</strong> If you suffer a loss because of our own fault, our liability is limited to the price you paid for that trip. This limit never applies to death or personal injury caused by our negligence. Nothing in these terms limits any right you have under the Consumer Protection Act, 2019 or any liability that the law does not allow us to limit.</p>
             </section>
 
             <!-- Section 12 -->
             <section id="sec-12" class="mb-8 scroll-mt-32 border-b border-gray-100 pb-6">
                 <div class="flex items-center gap-4 mb-5">
-                    <span class="w-10 h-10 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">12</span>
-                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">Shipping Policy</h2>
+                    <span class="w-10 h-10 shrink-0 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">12</span>
+                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">Photos, calls and your data</h2>
                 </div>
-                <ul class="text-sm md:text-base text-gray-600">
-                    <li>ElderGo Senior Tours Private Limited does not sell or ship any physical products.</li>
-                    <li>All our services, including tour bookings, are delivered digitally via email, WhatsApp, or phone communication.</li>
-                    <li>Upon successful payment, travelers receive confirmation, itinerary details, and relevant documents electronically within 1–3 working days.</li>
-                    <li>Since no physical goods are shipped, there are no shipping charges, logistics timelines, or delivery tracking.</li>
-                    <li>For any issues related to confirmation emails or digital documents, please contact us directly.</li>
-                </ul>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">12.1 <strong>Calls.</strong> All phone calls with our sales and service team are recorded and turned into written text, for service quality, training, record-keeping and resolving disputes, as explained in our Privacy Policy. There is no unrecorded phone line; if you prefer, you can write to us on WhatsApp or email instead.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">12.2 <strong>Photos.</strong> Our tour manager takes group photos and videos on the trip and shares them only with the travellers of that trip, through a shared album link. We use photos or videos in which you can be recognised for our marketing (website, social media, ads) only if you said "yes" by ticking the box for this on the booking form, next to accepting these terms. If you do not tick it, we do not use them. You can change your mind at any time.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">12.3 Your personal data is handled as set out in our Privacy Policy. We do not sell your data.</p>
             </section>
 
             <!-- Section 13 -->
             <section id="sec-13" class="mb-8 scroll-mt-32 border-b border-gray-100 pb-6">
                 <div class="flex items-center gap-4 mb-5">
-                    <span class="w-10 h-10 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">13</span>
-                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">Amendments to Terms</h2>
+                    <span class="w-10 h-10 shrink-0 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">13</span>
+                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">Complaints</h2>
                 </div>
-                <p class="text-sm md:text-base text-gray-600 leading-relaxed">
-                    ElderGo reserves the right to <strong>modify these Terms & Conditions at any time</strong>. Updates will be posted on our website.
-                </p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">13.1 If something is not right during the trip, please tell the tour manager at once so it can be fixed on the spot.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">13.2 You can also complain at any time to our Grievance Officer: Anusree Ravikumar (Anu), Co-founder, ElderGo Senior Tours Private Limited, <a href="mailto:anusree.ravikumar@eldergo.in" class="text-elder-primary pc-link">anusree.ravikumar@eldergo.in</a>, +91 90368 62200. We acknowledge every complaint within 48 hours and aim to resolve it within one month.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">13.3 If you are not satisfied, you may approach the National Consumer Helpline (1915) or a Consumer Commission under the Consumer Protection Act, 2019.</p>
             </section>
 
             <!-- Section 14 -->
-            <section id="sec-14" class="scroll-mt-32">
+            <section id="sec-14" class="mb-8 scroll-mt-32 border-b border-gray-100 pb-6">
                 <div class="flex items-center gap-4 mb-5">
-                    <span class="w-10 h-10 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">14</span>
-                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">Contact Us</h2>
+                    <span class="w-10 h-10 shrink-0 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">14</span>
+                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">Law and courts</h2>
                 </div>
-                <div class="bg-gray-50 rounded-2xl p-5 md:p-6 border border-gray-100">
-                    <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">
-                        For any questions, reach out to us:
-                    </p>
-                    <div class="flex flex-col gap-3">
-                        <a href="mailto:travel@eldergo.in" class="flex items-center gap-3 text-sm md:text-base text-gray-700 hover:text-elder-primary transition-colors">
-                            <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm text-elder-primary"><i class="fas fa-envelope"></i></div>
-                            travel@eldergo.in
-                        </a>
-                        <a href="tel:+919036862200" class="flex items-center gap-3 text-sm md:text-base text-gray-700 hover:text-elder-primary transition-colors">
-                            <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm text-elder-primary"><i class="fas fa-phone-alt" style="transform: scaleX(-1);"></i></div>
-                            +91 90368 62200
-                        </a>
-                    </div>
-                </div>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">14.1 These terms are governed by the laws of India. Subject to your rights under the Consumer Protection Act, 2019 (which lets you file a consumer complaint where you live or work), the courts at Bengaluru, Karnataka have jurisdiction.</p>
             </section>
+
+            <!-- Section 15 -->
+            <section id="sec-15" class="mb-8 scroll-mt-32">
+                <div class="flex items-center gap-4 mb-5">
+                    <span class="w-10 h-10 shrink-0 rounded-xl bg-elder-surface text-elder-primary flex items-center justify-center font-bold text-lg shadow-sm border border-purple-100">15</span>
+                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 m-0">Other points</h2>
+                </div>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">15.1 <strong>Digital delivery.</strong> We sell services, not goods; nothing is shipped. Confirmations, itineraries, receipts, invoices and documents are sent by WhatsApp or email.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">15.2 <strong>Changes to these terms.</strong> We may update these terms for future bookings. The version that applies to your booking is the one in force when you paid your booking advance.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">15.3 <strong>Language.</strong> If you would like these terms explained in Hindi, Kannada, Malayalam or Tamil, please ask your travel consultant.</p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">15.4 <strong>Old policies replaced.</strong> These terms replace the earlier "Terms and Conditions" and "Fair Usage Policy" pages. The Fair Usage Policy page is withdrawn; its conduct lines are now in section 5.8. These terms make no promise of a planning fee, referral scheme or loyalty scheme.</p>
+            </section>
+
+            <div class="pt-6 border-t border-gray-100">
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">ElderGo Senior Tours Private Limited (formerly Eldaura Senior Adventures Private Limited).</p>
+            </div>
 
         </div>
     </main>
@@ -611,7 +660,6 @@ body:has(input:focus,textarea:focus,select:focus) .egm-bar,body:has(input:focus,
                     <h3 class="text-white font-bold text-lg mb-2">Support</h3>
                     <a href="terms-and-conditions.html" class="text-[15px] hover:text-white transition-colors inline-block w-fit">Terms & Conditions</a>
                     <a href="privacy-policy.html" class="text-[15px] hover:text-white transition-colors inline-block w-fit">Privacy Policy</a>
-                    <a href="fair-usage-policy.html" class="text-[15px] hover:text-white transition-colors inline-block w-fit">Fair Usage Policy</a>
                 </div>
 
                 <!-- Column 4: Contact Links -->
